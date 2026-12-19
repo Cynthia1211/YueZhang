@@ -1,6 +1,6 @@
 # Yue Zhang Portfolio
 
-A React portfolio with project data from Firebase Firestore and three selectable color themes.
+A React and Vite portfolio with project details, personal information, About Me, and perspective content stored in JSON. Project image URLs are stored in JSON and may point to Firebase Storage or local files. Visitors can choose Cool, Warm, or Dark themes.
 
 ## Getting started
 
@@ -11,16 +11,37 @@ npm ci
 npm start
 ```
 
-Open the local address printed by Vite. Run `npm run build` to produce the production site in `dist/`, or `npm run preview` to preview that build.
+Open the local address printed by Vite. To create or preview a production build:
+
+```bash
+npm run build
+npm run preview
+```
 
 ## Project layout
 
-- `src/main.jsx` — React pages, navigation, theme selector, and data fetching
-- `src/styles.css` — layout and component styles
+- `src/main.jsx` — application state, routing, theme selection, and data loading
+- `src/components/` — shared header and page introduction components
+- `src/pages/` — Projects, Perspective, About Me, and Contact Me pages
+- `src/styles.css` — layout, component styles, and responsive rules
 - `src/theme.css` — color variables for the three themes
-- `src/content/` — about and perspective copy
-- `public/` — images and other static assets
+- `public/data/profile.json` — name, preferred name, title, and contact information
+- `public/data/projects.json` — project descriptions, technology details, and links
+- `public/data/about.json` and `perspective.json` — sections, each with a numeric `id`, a subtitle, and an array of paragraphs; sections are displayed in ascending `id` order
+- `public/images/` — local static images
 
-The application reads projects from the existing `projectOpenHouse` Firestore collection and profile information from the existing profile API. The API uses HTTP and may be blocked as mixed content when the site is served over HTTPS; an HTTPS API endpoint is needed for profile details to appear there. Firebase client configuration is public frontend configuration; keep private credentials out of the client.
+## Editing content
 
-The GitHub Actions workflow builds and deploys `dist/` to GitHub Pages on pushes to `master`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The site uses hash-based routes (such as `/#/about`) so direct links work on GitHub Pages.
+Edit the JSON files in `public/data/` to update content. The project array controls the order of cards. Each project's `id` must be unique; `projectUrl` can be empty when no link is available.
+
+Each project's `details` array contains `label` and `content` pairs for the technical stack. Use technology names as labels and describe the technical purpose of each technology in its content.
+
+Project images use the `img_1` and `img_2` URLs in `projects.json`. Images hosted in Firebase Storage are loaded directly from their URLs; the four older projects currently use files under `public/images/`. Replace their paths with Firebase Storage URLs after uploading the files. Image fields may be empty.
+
+The Contact Me page displays the information in `profile.json`. A draft mailto-based message form is currently hidden and does not send mail directly from the website.
+
+## Deployment
+
+The GitHub Actions workflow in `.github/workflows/deploy.yml` builds `dist/` and deploys it to GitHub Pages when changes are pushed to `master`; it can also be run manually. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
+
+The site uses hash-based routes, such as `/#/about`, so direct links work on GitHub Pages. Configure a custom domain in the repository's Pages settings and the domain provider's DNS settings.
