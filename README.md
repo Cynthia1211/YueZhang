@@ -1,47 +1,26 @@
 # Yue Zhang Portfolio
 
-An Angular portfolio website featuring project details, profile information, and contact links. The application uses Angular 19, Angular Material, and Firebase.
+A React portfolio with project data from Firebase Firestore and three selectable color themes.
 
-## Requirements
+## Getting started
 
-- Node.js 18.19.1 or newer (or a supported newer LTS release)
-- npm
-
-## Run locally
-
-From the project root, install the locked dependencies and start the development server:
+Use Node.js 20 or newer and npm:
 
 ```bash
 npm ci
 npm start
 ```
 
-Open [http://localhost:4200](http://localhost:4200). The development server reloads the app when source files change. Stop it with `Ctrl+C`.
-
-If `npm ci` reports a peer dependency resolution error, use the same install option as the deployment workflow:
-
-```bash
-npm ci --legacy-peer-deps
-```
-
-## Available commands
-
-| Command | Description |
-| --- | --- |
-| `npm start` | Start the local Angular development server. |
-| `npm run build` | Create a production build in `dist/assignment-yue-zhang/browser/`. |
-| `npm test` | Run the unit tests with Karma. |
-| `npm run watch` | Rebuild when source files change, using the development configuration. |
+Open the local address printed by Vite. Run `npm run build` to produce the production site in `dist/`, or `npm run preview` to preview that build.
 
 ## Project layout
 
-- `src/app/` — Angular components, routes, services, and data models
-- `src/environments/` — environment configuration, including Firebase client settings
-- `public/data/` and `public/images/` — portfolio content and images copied into the build
-- `.github/workflows/deploy.yml` — GitHub Actions workflow for deployment to Amazon S3
+- `src/main.jsx` — React pages, navigation, theme selector, and data fetching
+- `src/styles.css` — layout and component styles
+- `src/theme.css` — color variables for the three themes
+- `src/content/` — about and perspective copy
+- `public/` — images and other static assets
 
-The Firebase values in the client environment are included in the browser bundle. Keep private credentials and deployment secrets in GitHub Actions secrets; never add private keys or service account credentials to the frontend.
+The application reads projects from the existing `projectOpenHouse` Firestore collection and profile information from the existing profile API. The API uses HTTP and may be blocked as mixed content when the site is served over HTTPS; an HTTPS API endpoint is needed for profile details to appear there. Firebase client configuration is public frontend configuration; keep private credentials out of the client.
 
-## Deployment
-
-The GitHub Actions workflow builds the app and syncs `dist/assignment-yue-zhang/browser/` to the configured S3 bucket when changes are pushed to `master`. It expects `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` to be configured as repository secrets.
+The GitHub Actions workflow builds and deploys `dist/` to GitHub Pages on pushes to `master`. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The site uses hash-based routes (such as `/#/about`) so direct links work on GitHub Pages.

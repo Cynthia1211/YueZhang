@@ -1,0 +1,17 @@
+/* Theme colors inspired by the reference palettes. */
+:root, [data-theme='winter'] {
+  --background: #f3f8fb; --surface: #ffffff; --text: #102c42; --muted: #546f80;
+  --primary: #0068ba; --primary-dark: #004b88; --accent: #f1bb3e; --soft: #cfdfee;
+  --block: #00a8e9; --border: #c9dae5; --header: #e5f2fa; --shadow: rgba(0, 70, 118, .10);
+}
+[data-theme='spring'] {
+  --background: #101c2b; --surface: #1d2d40; --text: #fff9d6; --muted: #c4cbd2;
+  --primary: #aacdaa; --primary-dark: #174c7d; --accent: #e1898f; --soft: #59677a;
+  --block: #39665e; --border: #3a4b5e; --header: #172639; --shadow: rgba(0, 0, 0, .25);
+}
+
+[data-theme='jade'] {
+  --background: #fcf5e8; --surface: #fffdfa; --text: #173c3c; --muted: #536c67;
+  --primary: #0f6369; --primary-dark: #104d50; --accent: #e7cc5d; --soft: #a5d1c9;
+  --border: #d8e0ce; --header: #d5ebe5; --shadow: rgba(15, 99, 105, .12); --block: #ce5a2e;
+}
