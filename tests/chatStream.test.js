@@ -26,3 +26,10 @@ test('handles multiline data and ignores an unfinished event', async () => {
   await readChatStream(chunkedStream('event: answer\ndata: {"text":\ndata: "hello"}\n\nevent: done\ndata: {}', 100), (type, data) => events.push([type, data]));
   assert.deepEqual(events, [['answer', { text: 'hello' }]]);
 });
+
+test('delivers contact action events alongside answer events', async () => {
+  const events = [];
+  const stream = 'event: action\ndata: {"type":"open_contact_form"}\n\nevent: answer\ndata: {"text":"Please leave a message."}\n\n';
+  await readChatStream(chunkedStream(stream, 7), (type, data) => events.push([type, data]));
+  assert.deepEqual(events, [['action', { type: 'open_contact_form' }], ['answer', { text: 'Please leave a message.' }]]);
+});

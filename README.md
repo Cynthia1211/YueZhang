@@ -44,6 +44,8 @@ The Contact Me page displays the information in `profile.json`. A draft mailto-b
 
 The chat widget sends messages to `http://127.0.0.1:8000/api/chat/stream` by default. Set `VITE_CHAT_API_URL` before starting Vite or building the site to use a different endpoint, for example `VITE_CHAT_API_URL=https://example.com/api/chat/stream npm run build`. The deployed site needs an HTTPS-accessible backend that permits requests from the site's origin via CORS; localhost refers to each visitor's own computer. No request is sent until a visitor submits a message.
 
+The leave-a-message form posts to `/api/contact` on the same backend by default (derived from `VITE_CHAT_API_URL` when it ends in `/chat/stream`). Set `VITE_CONTACT_API_URL` to override the full contact endpoint, including when using a nonstandard chat URL. The form sends the visitor's name, optional contact information, and message, not chat history or session data.
+
 ## Deployment
 
 The GitHub Actions workflow in `.github/workflows/deploy.yml` builds `dist/` and deploys it to GitHub Pages when changes are pushed to `master`; it can also be run manually. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**.
