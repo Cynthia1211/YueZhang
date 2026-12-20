@@ -1,0 +1,224 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { readChatStream } from '../lib/chatStream';
+
+const endpoint = import.meta.env.VITE_CHAT_API_URL || 'http://127.0.0.1:8000/api/chat/stream';
+const stages = {
+  routing: 'Understanding your question...',
+  retrieving: "Looking through Cynthia's information...",
+  answering: 'Preparing a response...',
+};
+const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
+const fitWindow = rect => {
+  const width = clamp(rect.width, Math.min(280, window.innerWidth), window.innerWidth);
+  const height = clamp(rect.height, Math.min(280, window.innerHeight), window.innerHeight);
+  return { width, height, left: clamp(rect.left, 0, window.innerWidth - width), top: clamp(rect.top, 0, window.innerHeight - height) };
+};
+
+export default function ChatWidget() {
+  const [open, setOpen] = useState(false);
+  const [messages, setMessages] = useState([]);
+  const [draft, setDraft] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [status, setStatus] = useState('');
+  const [error, setError] = useState('');
+  const [windowRect, setWindowRect] = useState(null);
+  const [smallScreen, setSmallScreen] = useState(() => window.matchMedia('(max-width: 650px)').matches);
+  const launcherRef = useRef(null);
+  const closeRef = useRef(null);
+  const bodyRef = useRef(null);
+  const sessionRef = useRef(null);
+  const requestRef = useRef(null);
+  const windowRef = useRef(null);
+  const pointerRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    closeRef.current?.focus();
+    const handleKeyDown = event => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        launcherRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open]);
+
+  useEffect(() => {
+    if (open && bodyRef.current) bodyRef.current.scrollTop = bodyRef.current.scrollHeight;
+  }, [messages, status, error, open]);
+  useEffect(() => () => requestRef.current?.abort(), []);
+  useEffect(() => {
+    const fit = () => setWindowRect(rect => rect ? fitWindow(rect) : rect);
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, []);
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 650px)');
+    const update = event => {
+      setSmallScreen(event.matches);
+      if (event.matches) {
+        pointerRef.current = null;
+        setWindowRect(null);
+      }
+    };
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+
+  const startPointer = (event, mode) => {
+    if (smallScreen || event.button !== 0 || (mode === 'move' && event.target.closest('button'))) return;
+    event.preventDefault();
+    const { left, top, width, height } = windowRef.current.getBoundingClientRect();
+    const rect = fitWindow({ left, top, width, height });
+    setWindowRect(rect);
+    pointerRef.current = { mode, rect, x: event.clientX, y: event.clientY, id: event.pointerId };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const movePointer = event => {
+    const start = pointerRef.current;
+    if (!start || start.id !== event.pointerId) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    const { left, top, width, height } = start.rect;
+    if (start.mode === 'move') setWindowRect(fitWindow({ left: left + dx, top: top + dy, width, height }));
+    else setWindowRect({ left, top, width: clamp(width + dx, Math.min(280, window.innerWidth - left), window.innerWidth - left), height: clamp(height + dy, Math.min(280, window.innerHeight - top), window.innerHeight - top) });
+  };
+
+  const endPointer = event => {
+    if (pointerRef.current?.id === event.pointerId) pointerRef.current = null;
+  };
+
+  const handleWindowKey = (event, mode) => {
+    if (smallScreen) return;
+    if (mode === 'move' && event.target !== event.currentTarget) return;
+    const directions = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    if (!directions[event.key]) return;
+    event.preventDefault();
+    const { left, top, width, height } = windowRef.current.getBoundingClientRect();
+    const [dx, dy] = directions[event.key].map(value => value * (event.shiftKey ? 40 : 10));
+    if (mode === 'move') setWindowRect(fitWindow({ left: left + dx, top: top + dy, width, height }));
+    else setWindowRect({ left, top, width: clamp(width + dx, Math.min(280, window.innerWidth - left), window.innerWidth - left), height: clamp(height + dy, Math.min(280, window.innerHeight - top), window.innerHeight - top) });
+  };
+
+  const close = () => {
+    setOpen(false);
+    launcherRef.current?.focus();
+  };
+
+  const reset = () => {
+    requestRef.current?.abort();
+    requestRef.current = null;
+    sessionRef.current = null;
+    setMessages([]);
+    setDraft('');
+    setStatus('');
+    setError('');
+    setBusy(false);
+  };
+
+  const send = async event => {
+    event.preventDefault();
+    const message = draft.trim();
+    if (!message || message.length > 2000 || requestRef.current) return;
+    const controller = new AbortController();
+    requestRef.current = controller;
+    setBusy(true);
+    setError('');
+    setStatus('Preparing a response...');
+    setDraft('');
+    setMessages(previous => [...previous, { role: 'user', text: message }, { role: 'assistant', text: '', incomplete: false }]);
+    let completed = false;
+    const updateAnswer = update => setMessages(previous => {
+      const next = [...previous];
+      const last = next[next.length - 1];
+      if (last?.role === 'assistant') next[next.length - 1] = { ...last, ...update(last) };
+      return next;
+    });
+
+    try {
+      const payload = { message };
+      if (sessionRef.current) payload.session_id = sessionRef.current;
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+      if (response.status === 404) {
+        sessionRef.current = null;
+        throw new Error('This conversation has expired. Please start a new conversation.');
+      }
+      if (response.status === 409) throw new Error('A response is already in progress. Please try again shortly.');
+      if (!response.ok) throw new Error('Unable to reach the chat service. Please try again later.');
+      if (!response.body) throw new Error('The chat service returned an empty response. Please try again.');
+      await readChatStream(response.body, (type, data) => {
+        if (type === 'session' && data.session_id) sessionRef.current = data.session_id;
+        if (type === 'status') setStatus(stages[data.stage] || 'Preparing a response...');
+        if (type === 'answer' && typeof data.text === 'string') {
+          setStatus('');
+          updateAnswer(last => ({ text: last.text + data.text }));
+        }
+        if (type === 'done') {
+          if (data.session_id) sessionRef.current = data.session_id;
+          completed = true;
+          setStatus('');
+          return false;
+        }
+        if (type === 'error') throw new Error(typeof data.message === 'string' ? data.message : 'Something went wrong. Please try again.');
+      });
+      if (!completed) throw new Error('The response was interrupted. Please try again.');
+    } catch (err) {
+      if (controller.signal.aborted) return;
+      setError(err instanceof TypeError ? 'Unable to reach the chat service. Please try again later.' : err.message || 'Unable to reach the chat service. Please try again later.');
+      updateAnswer(() => ({ incomplete: true }));
+    } finally {
+      if (requestRef.current === controller) {
+        requestRef.current = null;
+        setBusy(false);
+        setStatus('');
+      }
+    }
+  };
+
+  return (
+    <div className="chat-widget">
+      {open && (
+        <section ref={windowRef} className={`chat-window${windowRect ? ' chat-window-positioned' : ''}`} style={windowRect || undefined} id="chat-window" aria-labelledby="chat-title">
+          <div className="chat-header" tabIndex={smallScreen ? undefined : 0} aria-label={smallScreen ? undefined : 'Move chat window with arrow keys'} onKeyDown={event => handleWindowKey(event, 'move')} onPointerDown={event => startPointer(event, 'move')} onPointerMove={movePointer} onPointerUp={endPointer} onPointerCancel={endPointer} onLostPointerCapture={endPointer}>
+            <div>
+              <span className="chat-kicker">LET'S CHAT</span>
+              <h2 id="chat-title">Get to know Yue.</h2>
+              <p>Ask her assistant about her work and experience.</p>
+            </div>
+            <button ref={closeRef} className="chat-close" type="button" onClick={close} aria-label="Close chat">×</button>
+          </div>
+          <div className="chat-toolbar"><button type="button" onClick={reset}>New conversation</button></div>
+          <div className="chat-body" ref={bodyRef}>
+            <div className="chat-row"><span className="chat-avatar" aria-hidden="true">Y</span><div className="chat-message"><strong>Hi there! 👋</strong><p>I'm Yue's personal assistant. Feel free to ask me about her experience, projects, or skills.</p></div></div>
+            {messages.map((item, index) => (
+              <div className={`chat-row chat-row-${item.role}`} key={index}>
+                {item.role === 'assistant' && <span className="chat-avatar" aria-hidden="true">Y</span>}
+                <div className={item.role === 'assistant' && !item.text && !item.incomplete ? 'chat-status' : 'chat-message'} aria-live={item.role === 'assistant' && !item.text && !item.incomplete ? 'polite' : undefined}>{item.text || (item.incomplete ? 'No response received.' : status || 'Thinking...')}{item.incomplete && <span className="chat-incomplete">Response incomplete</span>}</div>
+              </div>
+            ))}
+            {error && <p className="chat-error" role="alert">{error}</p>}
+          </div>
+          <form className="chat-compose" onSubmit={send}>
+            <div className="chat-input-row">
+              <input aria-label="Message" placeholder="Type your question..." value={draft} onChange={event => setDraft(event.target.value)} maxLength={2000} disabled={busy} />
+              <button type="submit" aria-label="Send message" disabled={busy || !draft.trim()}>↑</button>
+            </div>
+            <p>Ask about Yue's projects and experience.</p>
+          </form>
+          {!smallScreen && <button className="chat-resize" type="button" aria-label="Resize chat window; use arrow keys" onKeyDown={event => handleWindowKey(event, 'resize')} onPointerDown={event => startPointer(event, 'resize')} onPointerMove={movePointer} onPointerUp={endPointer} onPointerCancel={endPointer} onLostPointerCapture={endPointer} />}
+        </section>
+      )}
+      <button ref={launcherRef} className="chat-launcher" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="chat-window">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4 2v-4.6a7.5 7.5 0 1 1 16-4.9Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/><path d="M8.5 11.5h.01m4 0h.01m4 0h.01" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/></svg>
+        <span>Ask me</span>
+      </button>
+    </div>
+  );
+}

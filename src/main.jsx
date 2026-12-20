@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter, Link, Route, Routes } from 'react-router-dom';
 import Header from './components/Header';
+import ChatWidget from './components/ChatWidget';
 import { ProjectList, ProjectDetail } from './pages/Projects';
 import Perspective from './pages/Perspective';
 import AboutMe from './pages/AboutMe';
@@ -56,6 +57,7 @@ function App() {
       </div></main>
       <footer><span>© {new Date().getFullYear()} {profile?.name}</span></footer>
       {showBackToTop && <button className="back-to-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top">↑</button>}
+      <ChatWidget />
     </div>
   );
 }
