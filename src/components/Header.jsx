@@ -1,6 +1,14 @@
 import { Link, NavLink } from 'react-router-dom';
 
 export default function Header({ profile, theme, themes, onThemeChange }) {
+  const themeToggle = (className) => (
+    <div className={`theme-toggle ${className}`} role="group" aria-label="Color theme">
+      {className === 'theme-toggle-mobile' && <span className="theme-toggle-label" aria-hidden="true">THEME</span>}
+      {Object.entries(themes).map(([value, label]) => (
+        <button key={value} type="button" data-theme-option={value} aria-label={`${label} theme`} aria-pressed={theme === value} onClick={() => onThemeChange(value)}><span>{label}</span></button>
+      ))}
+    </div>
+  );
   return (
     <header className="site-header">
       <div className="header-top">
@@ -14,6 +22,7 @@ export default function Header({ profile, theme, themes, onThemeChange }) {
             {profile?.GitHub && <div><span>GitHub: </span><a href={profile.GitHub} target="_blank" rel="noreferrer">{profile.GitHub}</a></div>}
           </div>
         </div>
+        {themeToggle('theme-toggle-mobile')}
       </div>
       <div className="header-bottom">
         <nav aria-label="Main navigation">
@@ -22,11 +31,7 @@ export default function Header({ profile, theme, themes, onThemeChange }) {
           <NavLink to="/about">About Me</NavLink>
           <NavLink to="/contact">Contact Me</NavLink>
         </nav>
-        <div className="theme-toggle" role="group" aria-label="Color theme">
-          {Object.entries(themes).map(([value, label]) => (
-            <button key={value} type="button" aria-pressed={theme === value} onClick={() => onThemeChange(value)}>{label}</button>
-          ))}
-        </div>
+        {themeToggle('theme-toggle-desktop')}
       </div>
     </header>
   );

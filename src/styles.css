@@ -95,6 +95,7 @@ nav a { border-radius: 10px 10px 0 0; }
 .theme-toggle { display: inline-flex; flex-shrink: 0; padding: 4px; gap: 2px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); }
 .theme-toggle button { padding: 8px 12px; border: 0; border-radius: 999px; color: var(--muted); background: transparent; font-size: 12px; font-weight: 700; cursor: pointer; }
 .theme-toggle button[aria-pressed='true'] { background: var(--primary-dark); color: #fff; }
+.theme-toggle-mobile { display: none; }
 .header-identity { display: flex; align-items: center; gap: 28px; min-width: 0; }
 .brand-copy { color: var(--primary); font: bold 48px/1 Georgia, serif; letter-spacing: -2px; white-space: nowrap; }
 .brand-copy small { font: 600 9px/1.4 Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
@@ -119,8 +120,17 @@ nav a { border-radius: 10px 10px 0 0; }
 .back-to-top { display: none; }
 @media (max-width: 650px) {
   .site-header { position: static; }
-  .header-top { padding: 20px 0; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
-  .header-identity { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .header-top { padding: 20px 0; align-items: center; gap: 12px; }
+  .header-identity { flex: 1; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .theme-toggle-desktop { display: none; }
+  .theme-toggle-mobile { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0; border: 0; background: transparent; }
+  .theme-toggle-label { color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .08em; }
+  .theme-toggle-mobile button { width: 28px; height: 28px; padding: 0; border: 2px solid var(--header); box-shadow: 0 0 0 1px var(--border); }
+  .theme-toggle-mobile button[data-theme-option='winter'], .theme-toggle-mobile button[data-theme-option='winter'][aria-pressed='true'] { background: #0068ba; }
+  .theme-toggle-mobile button[data-theme-option='jade'], .theme-toggle-mobile button[data-theme-option='jade'][aria-pressed='true'] { background: #104d50; }
+  .theme-toggle-mobile button[data-theme-option='spring'], .theme-toggle-mobile button[data-theme-option='spring'][aria-pressed='true'] { background: #1d2d40; }
+  .theme-toggle-mobile button[aria-pressed='true'] { box-shadow: 0 0 0 2px var(--primary); }
+  .theme-toggle-mobile button span { display: none; }
   .brand-copy { font-size: 36px; }
 
   .header-contact { gap: 5px; }
