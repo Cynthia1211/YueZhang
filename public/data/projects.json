@@ -10,7 +10,7 @@
     "details": [
       {
         "label": "Responsibility",
-        "content": "Built the initial RAG framework combining hybrid retrieval, graph search, and external sources; extended it with PostgreSQL and Google Calendar integration. Designed and implemented the Chat, Calendar, Reminder, and Exercise services end to end, from workflow design and feature development to service integration. Set up AWS EC2, RDS, Neptune, and Bedrock environments, and configured container deployment with Docker, Amazon ECR, and Amazon ECS."
+        "content": "Built the initial RAG framework, combining hybrid retrieval, graph search, and external sources. Designed and implemented the Chat, Calendar, Reminder, and Exercise services, including PostgreSQL and Google Calendar integration. Set up AWS infrastructure and container deployment."
       },
       {
         "label": "Python, FastAPI and LangGraph",
@@ -53,7 +53,7 @@
     "details": [
       {
         "label": "Responsibility",
-        "content": "Built the initial application framework and developed Word Scramble, including its tile interactions, scoring, and score submission. Designed and implemented the calendar and scheduling logic, including access to previous shlokas and progress display. Implemented shared shloka selection and Sanskrit word and grapheme processing for all the games, and built streak tracking based on daily shloka completion and the user’s local date."
+        "content": "Built the initial application framework and developed Word Scramble, including its interactions and scoring. Designed the shloka calendar and scheduling logic, implemented shared Sanskrit word processing for the games, and added progress and streak tracking."
       },
       {
         "label": "HTML and CSS",
@@ -72,58 +72,66 @@
   {
     "id": "Project_07",
     "title": "SanskritSmith",
-    "description": "A Sanskrit character transformation puzzle built with JavaScript, ZIM, and JSON-based rules and animations.",
-    "longDescription": "Sanskrit Smith helps learners explore how Sanskrit characters are transformed and combined. Players use tools such as axes, scissors, hooks, hammers, and gloves to complete ordered transformation steps. I designed and implemented the interactions and animations, and organized character rules, level sequences, and tool settings into JSON. The configuration makes cut positions, animation parameters, and word sequences easier to adjust as the game develops.",
+    "description": "An original Sanskrit character transformation puzzle independently developed during my co-op, built with JavaScript, ZIM, and JSON.",
+    "longDescription": "Sanskrit Smith is a browser-based puzzle game that helps learners explore how Sanskrit characters are transformed and combined to form words. Players drag tools such as axes, scissors, hooks, hammers, and gloves onto characters in the correct order, watching each transformation take shape through animation. The game includes levels with selected words, progress tracking, hints, and limited attempts.",
     "projectUrl": "https://cynthia1211.github.io/SanskritSmith/",
     "img_1": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FSanskritSmithCover.png?alt=media&token=5a20e3c7-182c-4636-a724-738ffbe9b492",
     "img_2": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FSanskritSmith.png?alt=media&token=066b826c-bd5a-4ed5-ab77-1a2844b99691",
     "details": [
       {
+        "label": "Responsibility",
+        "content": "I independently designed and developed Sanskrit Smith as an original game during my co-op. I built the game interface, tool interactions, character transformation animations, and level progression. I also organized character rules, word sequences, and animation parameters into JSON to make learning content easier to add and adjust."
+      },
+      {
         "label": "JavaScript",
-        "content": "Coordinates game state, tool selection, and ordered character transformation steps."
+        "content": "Manage game state, tool validation, ordered transformation steps, level and word progression, hints, and attempts."
       },
       {
         "label": "ZIM and CreateJS",
-        "content": "Build interactive canvas elements and animate character transformations."
+        "content": "Build the interactive canvas interface and drag-and-drop tools; use masks and tweens to animate character splitting, trimming, joining, reforging, and word completion."
       },
       {
         "label": "HTML5 Canvas and CSS",
-        "content": "Render the game workspace and style the surrounding interface."
+        "content": "Render the game workspace and character visuals, and style the surrounding browser interface and level selector."
       },
       {
-        "label": "JSON",
-        "content": "Stores reusable character rules, tool settings, level steps, and animation parameters."
-      },
-      {
-        "label": "Fetch API",
-        "content": "Loads the game configuration and level data from JSON files."
+        "label": "JSON and Fetch API",
+        "content": "Define and load level word pools, transformation sequences, reusable character rules, tool settings, and animation parameters from JSON files."
       }
     ]
   },
   {
     "id": "Project_06",
     "title": "SanskritBubble",
-    "description": "A Sanskrit sound matching game built with React and Firebase, featuring interactive bubble mechanics and audio lessons.",
-    "longDescription": "Sanskrit Bubble helps learners practice Sanskrit sounds through a bubble matching game. I implemented aiming, projectile movement, collision detection, connected group matching, and the removal of unsupported bubbles. I added keyboard, mouse, and touch controls, connected lesson data and audio from Firebase, and built a level review so learners can revisit the sounds they have practiced.",
+    "description": "A Sanskrit sound-matching game independently developed during my co-op, featuring interactive bubble gameplay and automatically generated pronunciation audio.",
+    "longDescription": "Sanskrit Bubble is a browser-based learning game that helps players practice Sanskrit sounds by aiming and matching bubbles. Players complete levels, listen to pronunciation audio, and review the sounds they have practiced. Developed independently during my co-op, the game combines interactive gameplay with an audio generation workflow that helps the team create Sanskrit learning content without waiting for volunteers to record every sound.",
     "projectUrl": "https://cynthia1211.github.io/SanskritBubble/",
     "img_1": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FSanskritBubbleCover.png?alt=media&token=55fd62f7-5e82-4517-9f9b-101b5eb9e5a2",
     "img_2": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FSanskritBubble.png?alt=media&token=5fcd64b6-2f68-4490-bec4-f163abb30866",
     "details": [
       {
+        "label": "Responsibility",
+        "content": "I independently developed Sanskrit Bubble during my co-op, building its gameplay, controls, level review, and Firebase integration. I also created a Sanskrit TTS workflow to generate pronunciation clips, allowing volunteers to verify audio instead of recording every sound."
+      },
+      {
+        "label": "Sanskrit TTS and audio generation",
+        "content": "Generate Sanskrit pronunciation clips with an open-source TTS model and SNAC audio decoding, then normalize and convert them to MP3. Pre-generate assets through a Python API to avoid inference delays during gameplay."
+      },
+      {
         "label": "React and Vite",
-        "content": "Provide the browser interface and responsive controls."
+        "content": "Build the responsive game interface, manage level and score state, and support development and production builds."
       },
       {
         "label": "JavaScript and HTML5 Canvas",
-        "content": "Handle animation, aiming, collisions, connected matches, and bubble movement."
+        "content": "Implement bubble aiming and movement, collision detection, connected matches, unsupported bubble removal, and gameplay animation."
       },
       {
         "label": "Firebase Firestore and Storage",
-        "content": "Provide lesson data and audio assets."
+        "content": "Load level and sound data from Firestore and serve pronunciation audio assets from Firebase Storage."
       },
       {
         "label": "Session Storage",
-        "content": "Caches lesson data, audio, and session scores in the browser."
+        "content": "Cache lesson data and audio for the current browser tab and retain the running score during the session."
       }
     ]
   },
@@ -131,61 +139,65 @@
     "id": "Project_05",
     "title": "Dash Delivery",
     "description": "A 2D delivery game built with C++ and raylib, featuring timed stages, obstacles, and power-ups.",
-    "longDescription": "Dash Delivery is a 2D game in which players guide a courier through three stages while managing time and food. I developed player movement and jumping, organized the player and level management code, and implemented stage progression, scoring, and the status display. I also added obstacles and power-ups, refined collision detection and object placement, and helped prepare the game for browser deployment.",
+    "longDescription": "Dash Delivery is a 2D side-scrolling game in which players guide a courier through three delivery stages before time or food runs out. Players move and jump past roadblocks, stray cats, and street gangsters while collecting power-ups such as skates, extra time, a protective shield, and a delivery drone. Each stage becomes more challenging, with a status display showing the remaining time and food, active effects, and scores. Players complete the mission by reaching the end of all three stages.",
     "projectUrl": "https://cynthia1211.github.io/Dash_Delivery/",
     "img_1": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FDashDeliveryCover.png?alt=media&token=72491172-871a-4b60-aacc-fc626fbcd6a1",
     "img_2": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FDashDelivery.png?alt=media&token=555ff445-3f95-4b4d-8b4b-fa9c3fd63a44",
     "details": [
       {
+        "label": "Background",
+        "content": "I proposed Dash Delivery as a group project for a Game Engineering Principles course and built the initial game framework. I implemented player movement, stages, obstacles, power-ups, scoring, and collision detection, and later configured the browser build and GitHub Pages deployment."
+      },
+      {
         "label": "C++17",
-        "content": "Implements player state, level management, collision handling, scoring, and game objects."
+        "content": "Implement player movement and physics, stage progression, collision checks, timers, food status, and scoring."
       },
       {
         "label": "raylib",
-        "content": "Provides rendering, keyboard input, textures, and background audio."
+        "content": "Render sprites, parallax backgrounds, and the status display; handle keyboard input, textures, and background music."
       },
       {
         "label": "Game architecture",
-        "content": "Uses separate player, level manager, and game object classes to organize game logic."
+        "content": "Separate player and level management into classes, with a shared game object base class for obstacles and power-ups and their collision effects."
       },
       {
         "label": "Emscripten and WebAssembly",
-        "content": "Compile the C++ game for execution in a browser."
+        "content": "Compile the C++ game and raylib for browser execution, packaging textures and audio with the web build."
       },
       {
         "label": "GitHub Actions and GitHub Pages",
-        "content": "Automate the browser build and deployment."
+        "content": "Build the browser version automatically when changes are pushed to the main branch and deploy it to GitHub Pages."
       }
     ]
   },
   {
     "id": "Project_04",
     "title": "Treasure Hunt",
-    "description": "An iOS treasure hunting app built with Swift, MapKit, VisionKit, and SQLite for location-based discovery and claiming.",
-    "longDescription": "Treasure Hunt lets users discover and claim treasures placed in physical locations. I implemented treasure map annotations and contributed to the detail and claiming flow, including QR scanning and success feedback. I also added methods for finding and creating treasure records, helped connect treasure and score data to SQLite, and resolved map behavior issues involving location updates and user gestures.",
+    "description": "A location-based iOS treasure hunting app built with Swift, MapKit, VisionKit, and SQLite.",
+    "longDescription": "Treasure Hunt is a location-based iOS app that lets users discover, place, and claim treasures in real-world locations. Players can browse nearby treasures on a map, adjust the search area, and view treasure locations and hints. To claim a treasure, they enter or scan its code while nearby and earn points. The app also includes personal treasure lists, profiles, and a leaderboard.",
     "projectUrl": "https://github.com/Cynthia1211/iOS_Project_Group6.git",
     "img_1": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FTreasureHuntCover.png?alt=media&token=882a9b03-9575-4c46-aa0b-3d50d658cfb5",
     "img_2": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FTreasureHunt.png?alt=media&token=2bea1832-08e0-4ac5-bed9-1094bdf8481f",
     "details": [
       {
+        "label": "Background",
+        "content": "I proposed Treasure Hunt as a group project for an iOS development course and built the initial application framework. I developed the map and treasure claiming flows, including location and code checks, scanning, and scoring. I also implemented local treasure data management."
+      },
+      {
         "label": "Swift and UIKit",
-        "content": "Build the native iOS interface and application logic."
+        "content": "Build the native interface and navigation for maps, treasure details, claiming, profiles, and leaderboards."
       },
       {
         "label": "MapKit and CoreLocation",
-        "content": "Provide maps, annotations, and location updates."
+        "content": "Display treasure annotations and location previews, track the player’s location, filter nearby treasures, and check proximity when claiming."
       },
       {
         "label": "VisionKit",
-        "content": "Supports scanning codes during the treasure claim process."
+        "content": "Scan QR codes or text to enter a treasure’s validation code, with availability checks for unsupported devices."
       },
       {
         "label": "SQLite",
-        "content": "Stores local treasure and user data."
-      },
-      {
-        "label": "Firebase Authentication",
-        "content": "Handles user authentication."
+        "content": "Store local treasure and user records; query treasures by location or user and update found status and scores."
       }
     ]
   },
@@ -200,7 +212,7 @@
     "details": [
       {
         "label": "Responsibility",
-        "content": "Improved individual scoring, synchronized scores and leaderboards across rounds and page refreshes, and corrected team turn and round progression. Implemented Learning and Blitz modes and host-configurable guess limits across the lobby, game session, and answer validation. Added room-code validation and handling for games already in progress or ended, and addressed player removal and minimum team-size cases. Updated gameplay layouts for different player roles and smaller screens."
+        "content": "Improved scoring, leaderboards, and team and round progression across multiplayer sessions. Implemented Learning and Blitz modes, host-configurable guess limits, and room access validation. Also handled player and team edge cases and updated layouts for different roles and screen sizes."
       },
       {
         "label": "React, HTML and CSS",
@@ -224,45 +236,57 @@
     "id": "Project_02",
     "title": "E-Commerce Platform",
     "description": "An e-commerce platform built with Spring Boot, Spring Security, Thymeleaf, and H2 for shopping and product administration.",
-    "longDescription": "This e-commerce platform supports a complete shopping workflow, from browsing products and managing a cart to checkout and order history. I implemented the customer and administration pages, modeled relationships between customers, products, carts, and orders, and used Spring Security to control access by role. The application provides a foundation for future improvements such as registration, payments, notifications, and a separate API.",
+    "longDescription": "E-Commerce Platform lets customers browse products, add items to a shopping cart, place orders, and review their order history and details. Administrators can add, update, and delete products, while role-based access controls protect the relevant pages. At checkout, the application creates an order from the cart, records item prices and quantities, and updates product stock. Future enhancements could include user registration, payment integration, notifications, and a separate API.",
     "projectUrl": "",
     "img_1": "images/ecommerce_1.jpg",
     "img_2": "images/ecommerce_2.jpg",
     "details": [
       {
+        "label": "Background",
+        "content": "I created this project for an Advanced Java Frameworks course focused on Spring Boot. It brought together the layers of an enterprise-style web application, from database design and data access to backend logic, security, and a server-rendered frontend. I plan to continue developing it as a potential foundation for my graduation project."
+      },
+      {
         "label": "Java and Spring Boot",
-        "content": "Implement application controllers and shopping workflows."
+        "content": "Handle web requests and implement product management, shopping cart, checkout, and order workflows."
       },
       {
         "label": "Spring Security",
-        "content": "Provides authentication and role-based access controls."
+        "content": "Provide database-backed authentication and role-based access for customers and administrators."
       },
       {
         "label": "Spring Data JPA and H2",
-        "content": "Map entities and relationships and persist application data."
+        "content": "Map customers, products, carts, and orders as entities; use repositories and an in-memory database to manage application data."
       },
       {
-        "label": "Thymeleaf and Bootstrap",
-        "content": "Render server-side views and responsive page layouts."
+        "label": "Thymeleaf, HTML and CSS",
+        "content": "Render product, cart, and order pages and product management forms, with role-aware controls and CSS styling."
       }
     ]
   },
   {
     "id": "Project_01",
     "title": "FLY & FEAST",
-    "description": "A 2D browser game built with JavaScript and ZIM where players collect fruit and avoid hazards.",
-    "longDescription": "FLY & FEAST is a browser game in which players guide a bird through a moving scene, collect fruit, avoid junk food, and dodge aircraft and buildings. I built the keyboard controls, animated objects, collision checks, scoring, sound effects, and game-over conditions using JavaScript and ZIM.",
+    "description": "My first independently developed browser game, built with JavaScript and ZIM for a Web Programming course.",
+    "longDescription": "FLY & FEAST is my first independently developed game, created for a Web Programming course. Players guide a bird through a scrolling scene, collecting fruit and avoiding junk food and obstacles. I built the game with JavaScript and ZIM, bringing together keyboard controls, animation, collision detection, scoring, and sound. The game is hosted on Amazon S3.",
     "projectUrl": "http://fly-feast.s3-website.ca-central-1.amazonaws.com",
     "img_1": "images/flyfeast_1.jpg",
     "img_2": "images/flyfeast_2.jpg",
     "details": [
       {
-        "label": "JavaScript and ZIM",
-        "content": "Implement keyboard input, animation, collision detection, score updates, and game state."
+        "label": "Background",
+        "content": "My first independently developed game, created as a Web Programming course assignment and an early opportunity to bring interactive design and programming together."
       },
       {
-        "label": "HTML5 Canvas",
-        "content": "Renders the interactive game scene."
+        "label": "JavaScript and ZIM",
+        "content": "Build the game interactions, animations, collision detection, and scoring."
+      },
+      {
+        "label": "HTML5 Canvas and Audio",
+        "content": "Render the game scene and provide sound effects."
+      },
+      {
+        "label": "Amazon S3",
+        "content": "Hosts the game as a static website."
       }
     ]
   },
@@ -276,7 +300,7 @@
     "img_2": "images/personalWeb_2.jpg",
     "details": [
       {
-        "label": "Background & Evolution",
+        "label": "Background",
         "content": "This website began as an assignment for an Angular course and evolved into a personal portfolio for showcasing my projects and experience. I later rebuilt it with React and Vite, adding project detail pages, responsive layouts, and selectable themes. The site is deployed through GitHub Pages with a custom domain, and its content is managed with Firebase."
       },
       {

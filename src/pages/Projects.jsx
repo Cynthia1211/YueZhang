@@ -1,3 +1,4 @@
+import { useLayoutEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import PageIntro from '../components/PageIntro';
 
@@ -24,6 +25,9 @@ export function ProjectList({ projects, error }) {
 
 export function ProjectDetail({ projects, error }) {
   const { id } = useParams();
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [id]);
   if (error) return <p role="alert">Unable to load this project right now.</p>;
   if (projects === null) return <p>Loading project details…</p>;
   const index = projects.findIndex(project => project.id === id);
