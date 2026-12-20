@@ -17,6 +17,11 @@ const fitWindow = rect => {
   const height = clamp(rect.height, Math.min(280, window.innerHeight), window.innerHeight);
   return { width, height, left: clamp(rect.left, 0, window.innerWidth - width), top: clamp(rect.top, 0, window.innerHeight - height) };
 };
+const adjustWindow = (rect, mode, dx, dy) => {
+  const { left, top, width, height } = rect;
+  if (mode === 'move') return fitWindow({ left: left + dx, top: top + dy, width, height });
+  return { left, top, width: clamp(width + dx, Math.min(280, window.innerWidth - left), window.innerWidth - left), height: clamp(height + dy, Math.min(280, window.innerHeight - top), window.innerHeight - top) };
+};
 
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
@@ -93,9 +98,7 @@ export default function ChatWidget() {
     if (!start || start.id !== event.pointerId) return;
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
-    const { left, top, width, height } = start.rect;
-    if (start.mode === 'move') setWindowRect(fitWindow({ left: left + dx, top: top + dy, width, height }));
-    else setWindowRect({ left, top, width: clamp(width + dx, Math.min(280, window.innerWidth - left), window.innerWidth - left), height: clamp(height + dy, Math.min(280, window.innerHeight - top), window.innerHeight - top) });
+    setWindowRect(adjustWindow(start.rect, start.mode, dx, dy));
   };
 
   const endPointer = event => {
@@ -110,8 +113,7 @@ export default function ChatWidget() {
     event.preventDefault();
     const { left, top, width, height } = windowRef.current.getBoundingClientRect();
     const [dx, dy] = directions[event.key].map(value => value * (event.shiftKey ? 40 : 10));
-    if (mode === 'move') setWindowRect(fitWindow({ left: left + dx, top: top + dy, width, height }));
-    else setWindowRect({ left, top, width: clamp(width + dx, Math.min(280, window.innerWidth - left), window.innerWidth - left), height: clamp(height + dy, Math.min(280, window.innerHeight - top), window.innerHeight - top) });
+    setWindowRect(adjustWindow({ left, top, width, height }, mode, dx, dy));
   };
 
   const close = () => {

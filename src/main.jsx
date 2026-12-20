@@ -19,18 +19,25 @@ function App() {
   const [aboutError, setAboutError] = useState(false);
   const [perspective, setPerspective] = useState(null);
   const [perspectiveError, setPerspectiveError] = useState(false);
-  const [error, setError] = useState(false);
+  const [projectError, setProjectError] = useState(false);
   const [profile, setProfile] = useState(null);
   const [profileError, setProfileError] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   useEffect(() => { document.documentElement.dataset.theme = theme; try { localStorage.setItem('portfolio-theme', theme); } catch {} }, [theme]);
   useEffect(() => {
     const controller = new AbortController();
-    const load = name => fetch(`${import.meta.env.BASE_URL}data/${name}.json`, { signal: controller.signal }).then(response => { if (!response.ok) throw new Error(`Unable to load ${name}`); return response.json(); });
-    load('projects').then(setProjectData).catch(err => { if (err.name !== 'AbortError') setError(true); });
-    load('profile').then(setProfile).catch(err => { if (err.name !== 'AbortError') setProfileError(true); });
-    load('about').then(setAbout).catch(err => { if (err.name !== 'AbortError') setAboutError(true); });
-    load('perspective').then(setPerspective).catch(err => { if (err.name !== 'AbortError') setPerspectiveError(true); });
+    const sources = [
+      ['projects', setProjectData, setProjectError],
+      ['profile', setProfile, setProfileError],
+      ['about', setAbout, setAboutError],
+      ['perspective', setPerspective, setPerspectiveError],
+    ];
+    sources.forEach(([name, setData, setError]) => {
+      fetch(`${import.meta.env.BASE_URL}data/${name}.json`, { signal: controller.signal })
+        .then(response => { if (!response.ok) throw new Error(`Unable to load ${name}`); return response.json(); })
+        .then(setData)
+        .catch(err => { if (err.name !== 'AbortError') setError(true); });
+    });
     return () => controller.abort();
   }, []);
   useEffect(() => {
@@ -39,16 +46,15 @@ function App() {
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
   }, []);
-  const projects = projectData;
   return (
     <div className="site-shell">
       <Header profile={profile} theme={theme} themes={themes} onThemeChange={setTheme} />
       <main><div className="main-inner">
         <Routes>
-          <Route path="/" element={<ProjectList projects={projects} error={error} />} />
-          <Route path="/home" element={<ProjectList projects={projects} error={error} />} />
-          <Route path="/projects" element={<ProjectList projects={projects} error={error} />} />
-          <Route path="/projects/:id" element={<ProjectDetail projects={projects} error={error} />} />
+          <Route path="/" element={<ProjectList projects={projectData} error={projectError} />} />
+          <Route path="/home" element={<ProjectList projects={projectData} error={projectError} />} />
+          <Route path="/projects" element={<ProjectList projects={projectData} error={projectError} />} />
+          <Route path="/projects/:id" element={<ProjectDetail projects={projectData} error={projectError} />} />
           <Route path="/about" element={<AboutMe sections={about} error={aboutError} />} />
           <Route path="/perspective" element={<Perspective sections={perspective} error={perspectiveError} />} />
           <Route path="/contact" element={<ContactMe profile={profile} error={profileError} />} />
