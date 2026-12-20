@@ -1,71 +1,79 @@
 [
   {
-    "id": "Project_08",
+    "id": "Project_09",
     "title": "AI Care Assistant",
-    "description": "An AI care assistant prototype using Python, LangGraph, Amazon Bedrock, PostgreSQL, and Neptune to support grounded conversations and everyday assistance.",
-    "longDescription": "AI Care Assistant is a care-focused prototype that brings together conversational AI, personal information retrieval, and everyday assistance. Its retrieval-augmented generation workflow combines structured profile and appointment data, family relationships, and relevant care knowledge to generate grounded responses with sources. Separate services support voice interaction, reminders, calendar operations, and exercise-related requests. The prototype also explores authenticated access and caregiver permissions for personal information.",
+    "description": "A care-focused AI assistant prototype combining RAG, graph retrieval, and everyday assistance using Python, LangGraph, Amazon Bedrock, PostgreSQL, and Neptune.",
+    "longDescription": "AI Care Assistant is a care-focused prototype that brings together conversational AI, personal information retrieval, and everyday assistance. Its retrieval-augmented generation workflow combines structured profile and appointment data, family relationships, personal documents, shared care knowledge, and external health sources to generate grounded answers with sources. The prototype supports calendar management, reminders, exercise-related requests, and voice interaction, and explores authenticated access and caregiver permissions for personal information.",
+    "projectUrl": "",
     "img_1": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FAICareAssistantCover.png?alt=media&token=0d73cd52-380d-436b-8480-87ce22a0d2c6",
     "img_2": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FAICareAssistant.png?alt=media&token=de638adb-2c6e-4e2f-859f-43bd19ad812b",
-    "projectUrl": "",
     "details": [
       {
+        "label": "Responsibility",
+        "content": "Built the initial RAG framework combining hybrid retrieval, graph search, and external sources; extended it with PostgreSQL and Google Calendar integration. Designed and implemented the Chat, Calendar, Reminder, and Exercise services end to end, from workflow design and feature development to service integration. Set up AWS EC2, RDS, Neptune, and Bedrock environments, and configured container deployment with Docker, Amazon ECR, and Amazon ECS."
+      },
+      {
         "label": "Python, FastAPI and LangGraph",
-        "content": "Coordinate API services, request routing, and retrieval workflows."
+        "content": "Implement API services, route natural-language requests, and orchestrate conversational and retrieval workflows."
+      },
+      {
+        "label": "Hybrid RAG and external sources",
+        "content": "Combine vector and full-text search with graph-selected personal content and external health sources to build grounded context for answers."
+      },
+      {
+        "label": "PostgreSQL, pgvector and Amazon RDS",
+        "content": "Store structured profiles, appointments, reminders, and document chunks; support vector and full-text retrieval."
+      },
+      {
+        "label": "Amazon Neptune and EC2",
+        "content": "Use Neptune to retrieve relationships among users, family members, appointments, and personal sources for graph-assisted search; configure an EC2 environment for Neptune access."
       },
       {
         "label": "Amazon Bedrock",
-        "content": "Provides language model responses and embeddings for retrieval."
+        "content": "Provides language models and embeddings for intent routing, information extraction, retrieval, and answer generation."
       },
       {
-        "label": "PostgreSQL and pgvector",
-        "content": "Store structured records and support vector and full-text search over document chunks."
+        "label": "Google Calendar API and OAuth",
+        "content": "Connect a third-party calendar to support event viewing and management through natural-language requests."
       },
       {
-        "label": "Amazon Neptune",
-        "content": "Supports graph search across relationships between users, family members, appointments, and personal sources."
-      },
-      {
-        "label": "AWS Transcribe and Polly",
-        "content": "Provide speech transcription and synthesis for voice interaction."
-      },
-      {
-        "label": "Authentication and Google Calendar API",
-        "content": "Support authenticated access, scoped retrieval, and calendar integration."
+        "label": "Docker, Amazon ECR and Amazon ECS",
+        "content": "Package services as containers, store images, and deploy them to a managed AWS environment."
       }
     ]
   },
   {
-    "id": "Project_09",
+    "id": "Project_08",
     "title": "Gita Games",
-    "description": "A Sanskrit learning platform that turns daily Bhagavad Gita shlokas into games, built with JavaScript, Firebase Authentication, and Firestore.",
-    "longDescription": "Gita Games makes Bhagavad Gita shlokas accessible through daily activities and interactive games. I built the initial application framework and developed Word Scramble, where players arrange Sanskrit character fragments to form words. I designed and implemented the calendar and its logic, along with shared methods that select the relevant daily shloka and split its text into words and graphemes for the games. I also implemented streak tracking based on daily shloka completion.",
+    "description": "A Sanskrit learning platform that turns daily Bhagavad Gita shlokas into games, built with JavaScript and Firestore.",
+    "longDescription": "Gita Games is a browser-based Sanskrit learning platform that turns scheduled Bhagavad Gita shlokas into interactive word games. Players can explore daily verses, revisit previous shlokas through a calendar, play games, track their progress and streaks, and view scores and leaderboards. The games use words drawn from the scheduled daily shlokas to create interactive Sanskrit learning activities.",
     "projectUrl": "https://gg.zat.am/",
     "img_1": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FgitaGamesCover.png?alt=media&token=1b3989d9-9f27-4b50-b1ab-878dac4f8f0e",
     "img_2": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FgitaGames.png?alt=media&token=6a9e837d-14a2-4072-907f-ddb910b0fed9",
     "details": [
       {
-        "label": "HTML, CSS and JavaScript modules",
-        "content": "Build the shared browser application, navigation, calendar interface, and game integrations."
+        "label": "Responsibility",
+        "content": "Built the initial application framework and developed Word Scramble, including its tile interactions, scoring, and score submission. Designed and implemented the calendar and scheduling logic, including access to previous shlokas and progress display. Implemented shared shloka selection and Sanskrit word and grapheme processing for all the games, and built streak tracking based on daily shloka completion and the user’s local date."
       },
       {
-        "label": "Intl.Segmenter",
-        "content": "Splits Sanskrit words into grapheme clusters for game interactions."
+        "label": "HTML and CSS",
+        "content": "Build and style the browser interface, responsive calendar, and game pages."
       },
       {
-        "label": "JSON and shared JavaScript utilities",
-        "content": "Supply shloka data and resolve scheduled or requested verses for the games."
+        "label": "JavaScript",
+        "content": "Implement game interactions, calendar scheduling, and shared utilities that select shlokas and prepare Sanskrit words for games."
       },
       {
-        "label": "Firebase Authentication and Firestore",
-        "content": "Support user sign-in, game progress, score storage, and streak tracking."
+        "label": "Cloud Firestore",
+        "content": "Stores game scores, shloka completion progress, and streak data."
       }
     ]
   },
   {
-    "description": "A Sanskrit character transformation puzzle built with JavaScript, ZIM, and JSON-based rules and animations.",
-    "longDescription": "Sanskrit Smith helps learners explore how Sanskrit characters are transformed and combined. Players use tools such as axes, scissors, hooks, hammers, and gloves to complete ordered transformation steps. I designed and implemented the interactions and animations, and organized character rules, level sequences, and tool settings into JSON. The configuration makes cut positions, animation parameters, and word sequences easier to adjust as the game develops.",
     "id": "Project_07",
     "title": "SanskritSmith",
+    "description": "A Sanskrit character transformation puzzle built with JavaScript, ZIM, and JSON-based rules and animations.",
+    "longDescription": "Sanskrit Smith helps learners explore how Sanskrit characters are transformed and combined. Players use tools such as axes, scissors, hooks, hammers, and gloves to complete ordered transformation steps. I designed and implemented the interactions and animations, and organized character rules, level sequences, and tool settings into JSON. The configuration makes cut positions, animation parameters, and word sequences easier to adjust as the game develops.",
     "projectUrl": "https://cynthia1211.github.io/SanskritSmith/",
     "img_1": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FSanskritSmithCover.png?alt=media&token=5a20e3c7-182c-4636-a724-738ffbe9b492",
     "img_2": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FSanskritSmith.png?alt=media&token=066b826c-bd5a-4ed5-ab77-1a2844b99691",
@@ -93,9 +101,9 @@
     ]
   },
   {
-    "description": "A Sanskrit sound matching game built with React and Firebase, featuring interactive bubble mechanics and audio lessons.",
     "id": "Project_06",
     "title": "SanskritBubble",
+    "description": "A Sanskrit sound matching game built with React and Firebase, featuring interactive bubble mechanics and audio lessons.",
     "longDescription": "Sanskrit Bubble helps learners practice Sanskrit sounds through a bubble matching game. I implemented aiming, projectile movement, collision detection, connected group matching, and the removal of unsupported bubbles. I added keyboard, mouse, and touch controls, connected lesson data and audio from Firebase, and built a level review so learners can revisit the sounds they have practiced.",
     "projectUrl": "https://cynthia1211.github.io/SanskritBubble/",
     "img_1": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FSanskritBubbleCover.png?alt=media&token=55fd62f7-5e82-4517-9f9b-101b5eb9e5a2",
@@ -120,11 +128,11 @@
     ]
   },
   {
-    "longDescription": "Dash Delivery is a 2D game in which players guide a courier through three stages while managing time and food. I developed player movement and jumping, organized the player and level management code, and implemented stage progression, scoring, and the status display. I also added obstacles and power-ups, refined collision detection and object placement, and helped prepare the game for browser deployment.",
+    "id": "Project_05",
     "title": "Dash Delivery",
     "description": "A 2D delivery game built with C++ and raylib, featuring timed stages, obstacles, and power-ups.",
+    "longDescription": "Dash Delivery is a 2D game in which players guide a courier through three stages while managing time and food. I developed player movement and jumping, organized the player and level management code, and implemented stage progression, scoring, and the status display. I also added obstacles and power-ups, refined collision detection and object placement, and helped prepare the game for browser deployment.",
     "projectUrl": "https://cynthia1211.github.io/Dash_Delivery/",
-    "id": "Project_05",
     "img_1": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FDashDeliveryCover.png?alt=media&token=72491172-871a-4b60-aacc-fc626fbcd6a1",
     "img_2": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FDashDelivery.png?alt=media&token=555ff445-3f95-4b4d-8b4b-fa9c3fd63a44",
     "details": [
@@ -151,10 +159,10 @@
     ]
   },
   {
-    "longDescription": "Treasure Hunt lets users discover and claim treasures placed in physical locations. I implemented treasure map annotations and contributed to the detail and claiming flow, including QR scanning and success feedback. I also added methods for finding and creating treasure records, helped connect treasure and score data to SQLite, and resolved map behavior issues involving location updates and user gestures.",
-    "description": "An iOS treasure hunting app built with Swift, MapKit, VisionKit, and SQLite for location-based discovery and claiming.",
-    "title": "Treasure Hunt",
     "id": "Project_04",
+    "title": "Treasure Hunt",
+    "description": "An iOS treasure hunting app built with Swift, MapKit, VisionKit, and SQLite for location-based discovery and claiming.",
+    "longDescription": "Treasure Hunt lets users discover and claim treasures placed in physical locations. I implemented treasure map annotations and contributed to the detail and claiming flow, including QR scanning and success feedback. I also added methods for finding and creating treasure records, helped connect treasure and score data to SQLite, and resolved map behavior issues involving location updates and user gestures.",
     "projectUrl": "https://github.com/Cynthia1211/iOS_Project_Group6.git",
     "img_1": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FTreasureHuntCover.png?alt=media&token=882a9b03-9575-4c46-aa0b-3d50d658cfb5",
     "img_2": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FTreasureHunt.png?alt=media&token=2bea1832-08e0-4ac5-bed9-1094bdf8481f",
@@ -184,38 +192,42 @@
   {
     "id": "Project_03",
     "title": "Sanskrit Pictionary",
-    "description": "A multiplayer Sanskrit drawing and guessing game built with React, Node.js, Socket.IO, and MongoDB.",
-    "longDescription": "Sanskrit Pictionary helps players learn Sanskrit vocabulary through drawing and guessing. Flashcards bring together words, images, audio, and meanings, while multiplayer communication supports a shared game experience. The application uses a React interface with Node.js, Express, Socket.IO, and MongoDB. I contributed to the project during my co-op placement.",
+    "description": "A team-based Sanskrit drawing and guessing game built with React, Node.js, Socket.IO, and MongoDB.",
+    "longDescription": "Sanskrit Pictionary is a browser-based multiplayer game that helps players learn Sanskrit vocabulary through drawing and guessing. Players join a room, form teams, and take turns drawing words while teammates guess their transliterations. Flashcards bring together Sanskrit words, images, audio, and meanings, and the game tracks scores and displays a leaderboard. Hosts can configure settings such as the number of guesses and choose between Learning and Blitz modes.",
     "projectUrl": "https://sanskrit-pictionary.vercel.app/",
     "img_1": "images/pictionary_1.jpg",
     "img_2": "images/pictionary_2.jpg",
     "details": [
       {
-        "label": "React",
-        "content": "Builds the browser interface for users and games."
+        "label": "Responsibility",
+        "content": "Improved individual scoring, synchronized scores and leaderboards across rounds and page refreshes, and corrected team turn and round progression. Implemented Learning and Blitz modes and host-configurable guess limits across the lobby, game session, and answer validation. Added room-code validation and handling for games already in progress or ended, and addressed player removal and minimum team-size cases. Updated gameplay layouts for different player roles and smaller screens."
+      },
+      {
+        "label": "React, HTML and CSS",
+        "content": "Build the browser interface for the lobby, gameplay, flashcards, and leaderboard, including layouts for different screen sizes."
       },
       {
         "label": "Node.js and Express",
-        "content": "Provide application endpoints and server logic."
+        "content": "Provide backend routes and game logic for room access, game sessions, rounds, and scoring."
       },
       {
         "label": "Socket.IO",
-        "content": "Supports real-time communication during multiplayer games."
+        "content": "Synchronizes multiplayer events, drawings, game state, scores, and player interactions in real time."
       },
       {
         "label": "MongoDB",
-        "content": "Stores application data, including user accounts."
+        "content": "Store and manage application data, including user accounts and teams."
       }
     ]
   },
   {
     "id": "Project_02",
-    "longDescription": "This e-commerce platform supports a complete shopping workflow, from browsing products and managing a cart to checkout and order history. I implemented the customer and administration pages, modeled relationships between customers, products, carts, and orders, and used Spring Security to control access by role. The application provides a foundation for future improvements such as registration, payments, notifications, and a separate API.",
-    "description": "An e-commerce platform built with Spring Boot, Spring Security, Thymeleaf, and H2 for shopping and product administration.",
     "title": "E-Commerce Platform",
+    "description": "An e-commerce platform built with Spring Boot, Spring Security, Thymeleaf, and H2 for shopping and product administration.",
+    "longDescription": "This e-commerce platform supports a complete shopping workflow, from browsing products and managing a cart to checkout and order history. I implemented the customer and administration pages, modeled relationships between customers, products, carts, and orders, and used Spring Security to control access by role. The application provides a foundation for future improvements such as registration, payments, notifications, and a separate API.",
+    "projectUrl": "",
     "img_1": "images/ecommerce_1.jpg",
     "img_2": "images/ecommerce_2.jpg",
-    "projectUrl": "",
     "details": [
       {
         "label": "Java and Spring Boot",
@@ -236,10 +248,10 @@
     ]
   },
   {
-    "description": "A 2D browser game built with JavaScript and ZIM where players collect fruit and avoid hazards.",
     "id": "Project_01",
-    "longDescription": "FLY & FEAST is a browser game in which players guide a bird through a moving scene, collect fruit, avoid junk food, and dodge aircraft and buildings. I built the keyboard controls, animated objects, collision checks, scoring, sound effects, and game-over conditions using JavaScript and ZIM.",
     "title": "FLY & FEAST",
+    "description": "A 2D browser game built with JavaScript and ZIM where players collect fruit and avoid hazards.",
+    "longDescription": "FLY & FEAST is a browser game in which players guide a bird through a moving scene, collect fruit, avoid junk food, and dodge aircraft and buildings. I built the keyboard controls, animated objects, collision checks, scoring, sound effects, and game-over conditions using JavaScript and ZIM.",
     "projectUrl": "http://fly-feast.s3-website.ca-central-1.amazonaws.com",
     "img_1": "images/flyfeast_1.jpg",
     "img_2": "images/flyfeast_2.jpg",
@@ -255,33 +267,37 @@
     ]
   },
   {
-    "description": "A personal portfolio built with React and Vite, using JSON for content and GitHub Pages for deployment.",
-    "title": "Personal Web (This Website)",
-    "longDescription": "This portfolio brings together my projects, experience, and thoughts on software development. I rebuilt the interface with React and Vite, creating reusable page components, responsive layouts, project detail pages, and three color themes. I organized the content into JSON to make it easier to maintain and connected project images hosted in Firebase Storage or included with the site. GitHub Actions builds and publishes the site to GitHub Pages under my custom domain.",
     "id": "Project_00",
+    "title": "Personal Website",
+    "description": "A personal portfolio built with React and Vite to showcase projects, experience, and perspectives on software development.",
+    "longDescription": "Personal Website brings together my software projects, professional background, and perspectives in one responsive portfolio. Visitors can browse project summaries and detailed technical write-ups, explore my background, and find contact information. I rebuilt the site with React and Vite, creating reusable components, client-side navigation, and three selectable color themes. The site loads its content from Firebase and uses both Firebase Storage and local files for project images, making the portfolio easier to maintain. It is deployed to GitHub Pages and connected to my custom domain, www.yuezhang.site.",
     "projectUrl": "https://www.yuezhang.site/",
     "img_1": "images/personalWeb_1.jpg",
     "img_2": "images/personalWeb_2.jpg",
     "details": [
       {
+        "label": "Background & Evolution",
+        "content": "This website began as an assignment for an Angular course and evolved into a personal portfolio for showcasing my projects and experience. I later rebuilt it with React and Vite, adding project detail pages, responsive layouts, and selectable themes. The site is deployed through GitHub Pages with a custom domain, and its content is managed with Firebase."
+      },
+      {
         "label": "React and React Router",
-        "content": "Provide reusable page components and client-side navigation."
+        "content": "Build reusable interface components and provide client-side navigation between project details and portfolio pages."
       },
       {
         "label": "Vite",
-        "content": "Builds the frontend and supports local development."
+        "content": "Supports local development and builds the production frontend."
       },
       {
-        "label": "CSS",
-        "content": "Implements responsive layouts and the three color themes."
+        "label": "CSS and localStorage",
+        "content": "Provide responsive layouts and three color themes, with the selected theme saved in the browser."
       },
       {
-        "label": "JSON and Firebase Storage",
-        "content": "Supply editable site content and remotely hosted project images; older images remain local."
+        "label": "Firebase and Firebase Storage",
+        "content": "Provide project, profile, and page content through Firebase; serve project images from Firebase Storage or local files."
       },
       {
         "label": "GitHub Actions and GitHub Pages",
-        "content": "Build and publish the website under a custom domain."
+        "content": "Automate the build and deployment of the portfolio to GitHub Pages under a custom domain."
       }
     ]
   }

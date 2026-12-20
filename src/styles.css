@@ -41,7 +41,7 @@ h2 em { color: var(--primary); font-weight: 400; }
 .prose h3 { color: var(--text); font: 400 27px Georgia, serif; margin: 0 0 16px; }
 .prose section > div { margin-bottom: 38px; }
 .prose li { margin-bottom: 10px; }
-.detail-title { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: 35px 0; }
+.detail-title { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: 0 0 35px; }
 .detail-nav { display: flex; gap: 20px; white-space: nowrap; font-size: 13px; }
 .detail-image { width: 100%; max-height: 650px; object-fit: contain; background: var(--soft); }
 .detail-content { display: grid; grid-template-columns: 2fr 1fr; gap: 60px; margin-top: 42px; }
