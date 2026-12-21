@@ -133,9 +133,19 @@ export default function ChatWidget() {
   };
 
   const openContact = () => {
+    if (contactOpen) return;
     setContactError('');
     setContactSuccess(false);
     setContactOpen(true);
+  };
+
+  const returnToChat = () => {
+    if (contactRequestRef.current) return;
+    const text = contactSuccess
+      ? 'Thank you for your message! It has been received. If you provided contact information, Yue will respond within 48 hours.'
+      : 'What else can I help you with?';
+    setMessages(previous => [...previous, { role: 'assistant', text }]);
+    setContactOpen(false);
   };
 
   const sendContact = async event => {
@@ -168,12 +178,13 @@ export default function ChatWidget() {
     setError('');
     setStatus('Preparing a response...');
     setDraft('');
-    setMessages(previous => [...previous, { role: 'user', text: message }, { role: 'assistant', text: '', incomplete: false }]);
+    const answerId = Symbol('answer');
+    setMessages(previous => [...previous, { role: 'user', text: message }, { id: answerId, role: 'assistant', text: '', incomplete: false }]);
     let completed = false;
     const updateAnswer = update => setMessages(previous => {
       const next = [...previous];
-      const last = next[next.length - 1];
-      if (last?.role === 'assistant') next[next.length - 1] = { ...last, ...update(last) };
+      const index = next.findIndex(item => item.id === answerId);
+      if (index !== -1) next[index] = { ...next[index], ...update(next[index]) };
       return next;
     });
 
@@ -235,10 +246,10 @@ export default function ChatWidget() {
             </div>
             <button ref={closeRef} className="chat-close" type="button" onClick={close} aria-label="Close chat">×</button>
           </div>
-          <div className="chat-toolbar"><button type="button" onClick={openContact}>Leave a message</button><button type="button" onClick={() => { reset(); setContactOpen(false); }}>New conversation</button></div>
+          <div className="chat-toolbar"><button type="button" onClick={openContact}>Leave a message</button><button type="button" disabled={contactOpen && contactBusy} onClick={() => { reset(); setContactOpen(false); }}>New conversation</button></div>
           {contactOpen ? (
             <div className="chat-contact-panel">
-              <button className="chat-contact-back" type="button" onClick={() => setContactOpen(false)}>← Back to chat</button>
+              <button className="chat-contact-back" type="button" disabled={contactBusy} onClick={returnToChat}>← Back to chat</button>
               <h3>Leave a message</h3>
               <p>Your name, optional contact information, and message will be sent to Cynthia. Your chat history is not included.</p>
               {contactSuccess ? <p className="chat-contact-success" role="status">Your message has been received. Thank you!</p> : (

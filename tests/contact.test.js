@@ -12,7 +12,7 @@ test('sends only the trimmed contact fields and accepts 201', async () => {
   });
   assert.equal(request.url, '/api/contact');
   assert.equal(request.method, 'POST');
-  assert.deepEqual(JSON.parse(request.body), { name: 'Alex', contact_info: 'alex@example.com', message: 'Hello Cynthia!' });
+  assert.deepEqual(JSON.parse(request.body), { name: 'Alex', contact_info: 'alex@example.com', message: 'Hello Cynthia!', website: '' });
 });
 
 test('allows empty contact information', async () => {

@@ -11,7 +11,7 @@ export async function submitContact(endpoint, fields, fetchRequest = fetch) {
     response = await fetchRequest(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, contact_info: contactInfo, message }),
+      body: JSON.stringify({ name, contact_info: contactInfo, message, website: '' }),
     });
   } catch {
     throw new Error('The connection was interrupted. Your message may have been received; please check before sending again.');
