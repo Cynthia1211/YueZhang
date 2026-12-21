@@ -41,6 +41,7 @@ export default function ChatWidget({ displayName }) {
   const [windowRect, setWindowRect] = useState(null);
   const [smallScreen, setSmallScreen] = useState(() => window.matchMedia('(max-width: 650px)').matches);
   const launcherRef = useRef(null);
+  const restoreFocusRef = useRef(false);
   const closeRef = useRef(null);
   const bodyRef = useRef(null);
   const sessionRef = useRef(null);
@@ -50,12 +51,18 @@ export default function ChatWidget({ displayName }) {
   const contactRequestRef = useRef(false);
 
   useEffect(() => {
-    if (!open) return undefined;
+    if (!open) {
+      if (restoreFocusRef.current) {
+        launcherRef.current?.focus();
+        restoreFocusRef.current = false;
+      }
+      return undefined;
+    }
     closeRef.current?.focus();
     const handleKeyDown = event => {
       if (event.key === 'Escape') {
+        restoreFocusRef.current = true;
         setOpen(false);
-        launcherRef.current?.focus();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -89,7 +96,6 @@ export default function ChatWidget({ displayName }) {
     event.preventDefault();
     const { left, top, width, height } = windowRef.current.getBoundingClientRect();
     const rect = fitWindow({ left, top, width, height });
-    setWindowRect(rect);
     pointerRef.current = { mode, rect, x: event.clientX, y: event.clientY, id: event.pointerId };
     event.currentTarget.setPointerCapture(event.pointerId);
   };
@@ -99,6 +105,7 @@ export default function ChatWidget({ displayName }) {
     if (!start || start.id !== event.pointerId) return;
     const dx = event.clientX - start.x;
     const dy = event.clientY - start.y;
+    if (!dx && !dy) return;
     setWindowRect(adjustWindow(start.rect, start.mode, dx, dy));
   };
 
@@ -118,8 +125,8 @@ export default function ChatWidget({ displayName }) {
   };
 
   const close = () => {
+    restoreFocusRef.current = true;
     setOpen(false);
-    launcherRef.current?.focus();
   };
 
   const reset = () => {
@@ -237,7 +244,7 @@ export default function ChatWidget({ displayName }) {
   };
 
   return (
-    <div className="chat-widget">
+    <div className={`chat-widget${open ? ' chat-widget-open' : ''}`}>
       {open && (
         <section ref={windowRef} className={`chat-window${windowRect ? ' chat-window-positioned' : ''}`} style={windowRect || undefined} id="chat-window" aria-labelledby="chat-title">
           <div className="chat-header" tabIndex={smallScreen ? undefined : 0} aria-label={smallScreen ? undefined : 'Move chat window with arrow keys'} onKeyDown={event => handleWindowKey(event, 'move')} onPointerDown={event => startPointer(event, 'move')} onPointerMove={movePointer} onPointerUp={endPointer} onPointerCancel={endPointer} onLostPointerCapture={endPointer}>
@@ -293,7 +300,7 @@ export default function ChatWidget({ displayName }) {
           {!smallScreen && <button className="chat-resize" type="button" aria-label="Resize chat window; use arrow keys" onKeyDown={event => handleWindowKey(event, 'resize')} onPointerDown={event => startPointer(event, 'resize')} onPointerMove={movePointer} onPointerUp={endPointer} onPointerCancel={endPointer} onLostPointerCapture={endPointer} />}
         </section>
       )}
-      <button ref={launcherRef} className="chat-launcher" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="chat-window">
+      <button ref={launcherRef} className="chat-launcher" type="button" hidden={open} onClick={() => setOpen(true)} aria-expanded={open} aria-controls="chat-window">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4 2v-4.6a7.5 7.5 0 1 1 16-4.9Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/><path d="M8.5 11.5h.01m4 0h.01m4 0h.01" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"/></svg>
         <span>Ask me</span>
       </button>

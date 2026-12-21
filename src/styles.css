@@ -80,9 +80,10 @@ footer { border-top: 1px solid var(--border); padding: 28px 0 35px; display: fle
 /* Floating chat preview */
 .chat-widget { position: fixed; right: 24px; bottom: 24px; z-index: 10; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
 .chat-launcher { display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; border: 0; border-radius: 999px; background: var(--primary-dark); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px var(--shadow); }
+.chat-launcher[hidden] { display: none; }
 .chat-launcher svg { width: 21px; height: 21px; }
 .chat-launcher:hover { filter: brightness(1.12); }
-.chat-window { position: relative; width: min(370px, calc(100vw - 36px)); height: min(480px, calc(100dvh - 110px)); min-height: min(280px, 100dvh); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); box-shadow: 0 18px 55px var(--shadow); }
+.chat-window { position: relative; width: min(370px, calc(100vw - 36px)); height: min(480px, calc(100dvh - 48px)); min-height: min(280px, calc(100dvh - 48px)); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); box-shadow: 0 18px 55px var(--shadow); }
 .chat-window-positioned { position: fixed; }
 .chat-header { position: relative; padding: 25px 24px 23px; background: var(--primary-dark); color: #fff; cursor: grab; touch-action: none; user-select: none; }
 .chat-header:active { cursor: grabbing; }
@@ -131,6 +132,9 @@ footer { border-top: 1px solid var(--border); padding: 28px 0 35px; display: fle
 .chat-compose > p { margin: 9px 0 0; color: var(--muted); text-align: center; font-size: 11px; }
 @media (max-width: 650px) {
   .chat-widget { right: 18px; bottom: 18px; }
+  .chat-widget-open { right: 0; bottom: 0; left: 0; }
+  .chat-window { width: 100%; height: min(480px, 100dvh); min-height: min(280px, 100dvh); border-radius: 22px 22px 0 0; }
+  .chat-compose { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
   .chat-header, .chat-header:active { cursor: default; touch-action: auto; }
   .chat-input-row input, .chat-contact-form input, .chat-contact-form textarea { font-size: 16px; }
 }
