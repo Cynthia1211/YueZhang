@@ -1,10 +1,10 @@
 # Yue Zhang(Cynthia) Portfolio
 
-A React and Vite portfolio with project details, personal information, About Me, and perspective content stored in JSON. Visitors can choose Cool, Warm, or Dark themes, ask a personal assistant about the work of Yue Zhang(Cynthia), and leave a message.
+A React and Vite portfolio with project details, personal information, About Me, and perspective content in Cloud Firestore. Visitors can choose Cool, Warm, or Dark themes, ask a personal assistant about the work of Yue Zhang(Cynthia), and leave a message.
 
 ## Getting started
 
-Use Node.js 20 or newer and npm:
+Use Node.js 24.12 or newer and npm:
 
 ```bash
 npm ci
@@ -18,7 +18,7 @@ npm run build
 npm run preview
 ```
 
-Run the tests with `node --test tests/*.test.js`. The tests cover SSE parsing and contact request validation and error handling; they do not replace an end-to-end test against the backend.
+Run the tests with `node --test tests/*.test.js`. The tests cover SSE parsing, contact request handling, project ordering, and resume selection; they do not replace end-to-end tests against Firebase and the chat backend.
 
 ## Project layout
 
@@ -26,24 +26,29 @@ Run the tests with `node --test tests/*.test.js`. The tests cover SSE parsing an
 - `src/components/` — shared header, page introduction, and chat widget
 - `src/lib/chatStream.js` — streaming SSE event parser
 - `src/lib/contact.js` — contact form validation and API request
+- `src/firebase_config.js` — Firebase app and Firestore configuration
+- `src/lib/firebaseData.js` — loads portfolio documents from Firestore
+- `firestore.rules` — proposed Firestore security rules for portfolio data
 - `src/pages/` — Projects, Perspective, About Me, and Contact Me pages
 - `src/styles.css` — layout, component styles, and responsive rules
 - `src/theme.css` — color variables for the three themes
-- `public/data/profile.json` — name, preferred name, title, and contact information
-- `public/data/projects.json` — project descriptions, technology details, and links
-- `public/data/about.json` and `perspective.json` — sections, each with a numeric `id`, a subtitle, and an array of paragraphs; sections are displayed in ascending `id` order
+- `public/data/profile.json` — local reference copy of profile data
+- `public/data/projects.json` — local reference copy of project data; the site reads projects from Firestore
+- `public/data/about.json` and `perspective.json` — local reference copies of page sections
 - `public/images/` — local static images
 - `tests/` — Node tests for the chat stream and contact request
 
 ## Editing content
 
-Edit the JSON files in `public/data/` to update content. The project array controls the order of cards. Each project's `id` must be unique; `projectUrl` can be empty when no link is available.
+Edit project documents in the Firestore `projects` collection to update the project list. Project IDs are displayed in descending order (for example, `Project_10` before `Project_09`). Each project's `id` must be unique; `projectUrl` can be empty when no link is available. Profile information comes from `profile/profile`; the `sections` arrays in `about/about` and `perspective/perspective` supply those pages, ordered by numeric `id`. The JSON files in `public/data/` are reference copies and are not used by the pages.
+
+The client reads these public documents without signing in. Apply the rules in `firestore.rules` in the Firebase console: they allow public reads for the portfolio documents and the `projects` and `projectOpenHouse` collections, and deny all client SDK writes. Manage content in the Firebase console using an appropriately authorized Google account. Console and server SDK access is controlled separately by Google Cloud IAM.
 
 Each project's `details` array contains `label` and `content` pairs for the technical stack. Use technology names as labels and describe the technical purpose of each technology in its content.
 
-Project images use `img_1` for the cover and `img_2` for the detail page in `projects.json`. Set `img_2` to a single URL or an ordered array of URLs to show an image gallery. Images can point to Firebase Storage or files under `public/images/`; image fields may be empty.
+Project images use `img_1` for the cover and `img_2` for the detail page. Set `img_2` to a single URL or an ordered array of URLs to show an image gallery. Images can point to Firebase Storage or files under `public/images/`; image fields may be empty.
 
-The Contact Me page displays the information in `profile.json`. Visitors can leave a message through the chat widget.
+The Contact Me page displays the `profile/profile` document. Visitors can leave a message through the chat widget.
 
 ## Chat API
 

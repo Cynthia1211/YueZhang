@@ -1,0 +1,29 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public portfolio documents: the website reads only these specific records.
+    match /about/about {
+      allow get: if true;
+    }
+    match /perspective/perspective {
+      allow get: if true;
+    }
+    match /profile/profile {
+      allow get: if true;
+    }
+
+    match /projects/{projectId} {
+      allow read: if true;
+    }
+
+    match /projectOpenHouse/{projectId} {
+      allow read: if true;
+    }
+
+    // All client writes and any reads not explicitly allowed above are denied.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -7,6 +7,7 @@ import { ProjectList, ProjectDetail } from './pages/Projects';
 import Perspective from './pages/Perspective';
 import AboutMe from './pages/AboutMe';
 import ContactMe from './pages/ContactMe';
+import { loadProfile, loadProjects, loadSections } from './lib/firebaseData';
 import './theme.css';
 import './styles.css';
 
@@ -26,20 +27,18 @@ function App() {
   const displayName = profile?.name ? `${profile.name}${profile.preferredName ? `(${profile.preferredName})` : ''}` : 'Yue Zhang(Cynthia)';
   useEffect(() => { document.documentElement.dataset.theme = theme; try { localStorage.setItem('portfolio-theme', theme); } catch {} }, [theme]);
   useEffect(() => {
-    const controller = new AbortController();
+    let active = true;
     const sources = [
-      ['projects', setProjectData, setProjectError],
-      ['profile', setProfile, setProfileError],
-      ['about', setAbout, setAboutError],
-      ['perspective', setPerspective, setPerspectiveError],
+      [loadProjects, setProjectData, setProjectError],
+      [loadProfile, setProfile, setProfileError],
+      [() => loadSections('about'), setAbout, setAboutError],
+      [() => loadSections('perspective'), setPerspective, setPerspectiveError],
     ];
-    sources.forEach(([name, setData, setError]) => {
-      fetch(`${import.meta.env.BASE_URL}data/${name}.json`, { signal: controller.signal })
-        .then(response => { if (!response.ok) throw new Error(`Unable to load ${name}`); return response.json(); })
-        .then(setData)
-        .catch(err => { if (err.name !== 'AbortError') setError(true); });
+    sources.forEach(([load, setData, setError]) => {
+      load().then(data => { if (active) setData(data); })
+        .catch(() => { if (active) setError(true); });
     });
-    return () => controller.abort();
+    return () => { active = false; };
   }, []);
   useEffect(() => {
     const update = () => setShowBackToTop(window.scrollY > 300);
