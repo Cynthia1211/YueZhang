@@ -45,3 +45,9 @@ test('reports service errors and does not retry an interrupted request', async (
   await assert.rejects(submitContact('/api/contact', fields, async () => { calls += 1; throw new TypeError('network'); }), /may have been received/);
   assert.equal(calls, 1);
 });
+
+test('shows the server rate limit detail for contact submissions', async () => {
+  await assert.rejects(submitContact('/api/contact', fields, async () => ({
+    status: 429, json: async () => ({ detail: 'Daily message limit reached. Please try again tomorrow.' }),
+  })), /Daily message limit reached/);
+});

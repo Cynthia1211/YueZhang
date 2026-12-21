@@ -1,3 +1,5 @@
+import { rateLimitMessage } from './apiErrors.js';
+
 export async function submitContact(endpoint, fields, fetchRequest = fetch) {
   const name = fields.name.trim();
   const contactInfo = fields.contactInfo.trim();
@@ -17,7 +19,7 @@ export async function submitContact(endpoint, fields, fetchRequest = fetch) {
     throw new Error('The connection was interrupted. Your message may have been received; please check before sending again.');
   }
   if (response.status === 422) throw new Error('Please check your name, contact information, and message.');
-  if (response.status === 429) throw new Error('Too many messages have been sent. Please try again later.');
+  if (response.status === 429) throw new Error(await rateLimitMessage(response, 'Too many messages have been sent. Please try again later.'));
   if (response.status === 503) throw new Error('Your message could not be saved. Please try again later.');
   if (response.status !== 201) throw new Error('Your message could not be submitted. Please try again later.');
 }

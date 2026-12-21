@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { readChatStream } from '../lib/chatStream';
 import { submitContact } from '../lib/contact';
+import { chatHttpError } from '../lib/apiErrors';
 
 const endpoint = import.meta.env.VITE_CHAT_API_URL || 'http://127.0.0.1:8000/api/chat/stream';
 const contactEndpoint = import.meta.env.VITE_CONTACT_API_URL || (/\/chat\/stream\/?$/.test(endpoint)
@@ -181,6 +182,7 @@ export default function ChatWidget({ displayName }) {
     const answerId = Symbol('answer');
     setMessages(previous => [...previous, { role: 'user', text: message }, { id: answerId, role: 'assistant', text: '', incomplete: false }]);
     let completed = false;
+    let streamStarted = false;
     const updateAnswer = update => setMessages(previous => {
       const next = [...previous];
       const index = next.findIndex(item => item.id === answerId);
@@ -197,13 +199,12 @@ export default function ChatWidget({ displayName }) {
         body: JSON.stringify(payload),
         signal: controller.signal,
       });
-      if (response.status === 404) {
-        sessionRef.current = null;
-        throw new Error('This conversation has expired. Please start a new conversation.');
+      if (!response.ok) {
+        if (response.status === 404) sessionRef.current = null;
+        throw new Error(await chatHttpError(response));
       }
-      if (response.status === 409) throw new Error('A response is already in progress. Please try again shortly.');
-      if (!response.ok) throw new Error('Unable to reach the chat service. Please try again later.');
       if (!response.body) throw new Error('The chat service returned an empty response. Please try again.');
+      streamStarted = true;
       await readChatStream(response.body, (type, data) => {
         if (type === 'session' && data.session_id) sessionRef.current = data.session_id;
         if (type === 'action' && data.type === 'open_contact_form') updateAnswer(() => ({ offerContact: true }));
@@ -224,7 +225,7 @@ export default function ChatWidget({ displayName }) {
       if (!completed) throw new Error('The response was interrupted. Please try again.');
     } catch (err) {
       if (controller.signal.aborted) return;
-      setError(err instanceof TypeError ? 'Unable to reach the chat service. Please try again later.' : err.message || 'Unable to reach the chat service. Please try again later.');
+      setError(err instanceof TypeError ? (streamStarted ? 'The response was interrupted. Please try again.' : 'Unable to reach the chat service. Please check your connection and try again.') : err.message || 'Unable to reach the chat service. Please try again later.');
       updateAnswer(() => ({ incomplete: true }));
     } finally {
       if (requestRef.current === controller) {
