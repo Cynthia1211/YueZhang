@@ -1,8 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { submitContact } from '../src/lib/contact.js';
+import { submitContact, validateContact } from '../src/lib/contact.js';
 
 const fields = { name: ' Alex ', contactInfo: ' alex@example.com ', message: ' Hello Cynthia! ' };
+
+test('identifies all invalid fields independently', () => {
+  const errors = validateContact({ name: ' ', contactInfo: 'x'.repeat(201), message: ' ' });
+  assert.deepEqual(Object.keys(errors), ['name', 'contactInfo', 'message']);
+  assert.deepEqual(validateContact(fields), {});
+});
 
 test('sends only the trimmed contact fields and accepts 201', async () => {
   let request;

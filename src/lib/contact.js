@@ -1,12 +1,22 @@
 import { rateLimitMessage } from './apiErrors.js';
 
-export async function submitContact(endpoint, fields, fetchRequest = fetch) {
+export function validateContact(fields) {
   const name = fields.name.trim();
   const contactInfo = fields.contactInfo.trim();
   const message = fields.message.trim();
-  if (!name || name.length > 100 || /[\r\n]/.test(name)) throw new Error('Please enter your name on one line, using up to 100 characters.');
-  if (contactInfo.length > 200 || /[\r\n]/.test(contactInfo)) throw new Error('Please enter your contact information on one line, using up to 200 characters.');
-  if (!message || message.length > 2000) throw new Error('Please enter a message of up to 2,000 characters.');
+  return {
+    ...(!name || name.length > 100 || /[\r\n]/.test(name) ? { name: 'Please enter your name (up to 100 characters).' } : {}),
+    ...(contactInfo.length > 200 || /[\r\n]/.test(contactInfo) ? { contactInfo: 'Please check your contact information.' } : {}),
+    ...(!message || message.length > 2000 ? { message: 'Please enter a message (up to 2,000 characters).' } : {}),
+  };
+}
+
+export async function submitContact(endpoint, fields, fetchRequest = fetch) {
+  const errors = validateContact(fields);
+  if (Object.keys(errors).length) throw new Error(Object.values(errors)[0]);
+  const name = fields.name.trim();
+  const contactInfo = fields.contactInfo.trim();
+  const message = fields.message.trim();
 
   let response;
   try {

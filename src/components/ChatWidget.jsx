@@ -1,12 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { readChatStream } from '../lib/chatStream';
-import { submitContact } from '../lib/contact';
 import { chatHttpError } from '../lib/apiErrors';
+import { chatEndpoint } from '../lib/apiEndpoints';
+import MessageForm, { useMessageForm } from './MessageForm';
 
-const endpoint = import.meta.env.VITE_CHAT_API_URL || 'http://127.0.0.1:8000/api/chat/stream';
-const contactEndpoint = import.meta.env.VITE_CONTACT_API_URL || (/\/chat\/stream\/?$/.test(endpoint)
-  ? endpoint.replace(/\/chat\/stream\/?$/, '/contact')
-  : new URL('/api/contact', new URL(endpoint, window.location.href)).href);
 const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
 const fitWindow = rect => {
   const width = clamp(rect.width, Math.min(280, window.innerWidth), window.innerWidth);
@@ -32,12 +29,7 @@ export default function ChatWidget({ displayName }) {
   const [status, setStatus] = useState('');
   const [error, setError] = useState('');
   const [contactOpen, setContactOpen] = useState(false);
-  const [contactName, setContactName] = useState('');
-  const [contactInfo, setContactInfo] = useState('');
-  const [contactMessage, setContactMessage] = useState('');
-  const [contactBusy, setContactBusy] = useState(false);
-  const [contactError, setContactError] = useState('');
-  const [contactSuccess, setContactSuccess] = useState(false);
+  const contactForm = useMessageForm();
   const [windowRect, setWindowRect] = useState(null);
   const [smallScreen, setSmallScreen] = useState(() => window.matchMedia('(max-width: 650px)').matches);
   const launcherRef = useRef(null);
@@ -48,7 +40,6 @@ export default function ChatWidget({ displayName }) {
   const requestRef = useRef(null);
   const windowRef = useRef(null);
   const pointerRef = useRef(null);
-  const contactRequestRef = useRef(false);
 
   useEffect(() => {
     if (!open) {
@@ -142,38 +133,17 @@ export default function ChatWidget({ displayName }) {
 
   const openContact = () => {
     if (contactOpen) return;
-    setContactError('');
-    setContactSuccess(false);
+    contactForm.clearFeedback();
     setContactOpen(true);
   };
 
   const returnToChat = () => {
-    if (contactRequestRef.current) return;
-    const text = contactSuccess
+    if (contactForm.isSubmitting()) return;
+    const text = contactForm.success
       ? `Thank you for your message! It has been received. If you provided contact information, ${displayName} will respond within 48 hours.`
       : 'What else can I help you with?';
     setMessages(previous => [...previous, { role: 'assistant', text }]);
     setContactOpen(false);
-  };
-
-  const sendContact = async event => {
-    event.preventDefault();
-    if (contactRequestRef.current) return;
-    contactRequestRef.current = true;
-    setContactBusy(true);
-    setContactError('');
-    try {
-      await submitContact(contactEndpoint, { name: contactName, contactInfo, message: contactMessage });
-      setContactName('');
-      setContactInfo('');
-      setContactMessage('');
-      setContactSuccess(true);
-    } catch (err) {
-      setContactError(err.message || 'Your message could not be submitted. Please try again later.');
-    } finally {
-      contactRequestRef.current = false;
-      setContactBusy(false);
-    }
   };
 
   const send = async event => {
@@ -200,7 +170,7 @@ export default function ChatWidget({ displayName }) {
     try {
       const payload = { message };
       if (sessionRef.current) payload.session_id = sessionRef.current;
-      const response = await fetch(endpoint, {
+      const response = await fetch(chatEndpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
         body: JSON.stringify(payload),
@@ -255,25 +225,13 @@ export default function ChatWidget({ displayName }) {
             </div>
             <button ref={closeRef} className="chat-close" type="button" onClick={close} aria-label="Close chat">×</button>
           </div>
-          <div className="chat-toolbar"><button type="button" onClick={openContact}>Leave a message</button><button type="button" disabled={contactOpen && contactBusy} onClick={() => { reset(); setContactOpen(false); }}>New conversation</button></div>
+          <div className="chat-toolbar"><button type="button" onClick={openContact}>Leave a message</button><button type="button" disabled={contactOpen && contactForm.busy} onClick={() => { reset(); setContactOpen(false); }}>New conversation</button></div>
           {contactOpen ? (
             <div className="chat-contact-panel">
-              <button className="chat-contact-back" type="button" disabled={contactBusy} onClick={returnToChat}>← Back to chat</button>
+              <button className="chat-contact-back" type="button" disabled={contactForm.busy} onClick={returnToChat}>← Back to chat</button>
               <h3>Leave a message</h3>
               <p>Your name, optional contact information, and message will be sent to {displayName}. Your chat history is not included.</p>
-              {contactSuccess ? <p className="chat-contact-success" role="status">Your message has been received. Thank you!</p> : (
-                <form className="chat-contact-form" onSubmit={sendContact} noValidate>
-                  <label htmlFor="chat-contact-name">Name (required)</label>
-                  <input id="chat-contact-name" type="text" value={contactName} onChange={event => setContactName(event.target.value)} maxLength={100} disabled={contactBusy} autoComplete="name" required />
-                  <label htmlFor="chat-contact-info">Contact information (optional)</label>
-                  <input id="chat-contact-info" type="text" value={contactInfo} onChange={event => setContactInfo(event.target.value)} maxLength={200} disabled={contactBusy} placeholder="Email or another way to reach you" />
-                  <label htmlFor="chat-contact-message">Your message (required)</label>
-                  <textarea id="chat-contact-message" value={contactMessage} onChange={event => setContactMessage(event.target.value)} maxLength={2000} disabled={contactBusy} rows={5} placeholder="Write your message here..." aria-describedby="chat-contact-count" required />
-                  <span id="chat-contact-count" className="chat-contact-count">{contactMessage.length} / 2,000</span>
-                  {contactError && <p className="chat-contact-error" role="alert">{contactError}</p>}
-                  <button type="submit" disabled={contactBusy}>{contactBusy ? 'Sending...' : 'Send message'}</button>
-                </form>
-              )}
+              <MessageForm form={contactForm} />
             </div>
           ) : <>
           <div className="chat-body" ref={bodyRef}>

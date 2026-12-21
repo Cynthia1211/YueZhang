@@ -23,24 +23,25 @@ Run the tests with `node --test tests/*.test.js`. The tests cover SSE parsing, c
 ## Project layout
 
 - `src/main.jsx` — application state, routing, theme selection, and data loading
-- `src/components/` — shared header, page introduction, and chat widget
+- `src/components/` — shared header, page introduction, chat widget, and message form
 - `src/lib/chatStream.js` — streaming SSE event parser
 - `src/lib/contact.js` — contact form validation and API request
+- `src/lib/apiEndpoints.js` — chat and contact API endpoint configuration
 - `src/firebase_config.js` — Firebase app and Firestore configuration
 - `src/lib/firebaseData.js` — loads portfolio documents from Firestore
 - `firestore.rules` — proposed Firestore security rules for portfolio data
 - `src/pages/` — Projects, Perspective, About Me, and Contact Me pages
 - `src/styles.css` — layout, component styles, and responsive rules
 - `src/theme.css` — color variables for the three themes
-- `public/data/profile.json` — local reference copy of profile data
-- `public/data/projects.json` — local reference copy of project data; the site reads projects from Firestore
-- `public/data/about.json` and `perspective.json` — local reference copies of page sections
+- `public/data/` — the publicly shared resume PDF
 - `public/images/` — local static images
-- `tests/` — Node tests for the chat stream and contact request
+- `tests/` — Node tests for API handling, project data, and resume selection
 
 ## Editing content
 
-Edit project documents in the Firestore `projects` collection to update the project list. Project IDs are displayed in descending order (for example, `Project_10` before `Project_09`). Each project's `id` must be unique; `projectUrl` can be empty when no link is available. Profile information comes from `profile/profile`; the `sections` arrays in `about/about` and `perspective/perspective` supply those pages, ordered by numeric `id`. The JSON files in `public/data/` are reference copies and are not used by the pages.
+Edit project documents in the Firestore `projects` collection to update the project list. Project IDs are displayed in descending order (for example, `Project_10` before `Project_09`). Each project's `id` must be unique; `projectUrl` can be empty when no link is available. Profile information comes from `profile/profile`; the `sections` arrays in `about/about` and `perspective/perspective` supply those pages, ordered by numeric `id`.
+
+To group related projects, create a separate `projects` document with `type: "collection"` and an ordered `projectIds` array containing the IDs of its existing project documents. Its title, description, and `img_1` are used for the collection card. The detail page combines each member's `img_2` images and shows each project's original content and link in horizontally scrolling cards that support mouse dragging, touch, and keyboard navigation. Optional `sortId` positions the collection among project IDs. Member documents remain in Firestore; their existing detail-page URLs redirect to the collection. If a collection is invalid or a member is missing, the collection is not shown and unclaimed projects remain visible individually.
 
 The client reads these public documents without signing in. Apply the rules in `firestore.rules` in the Firebase console: they allow public reads for the portfolio documents and the `projects` and `projectOpenHouse` collections, and deny all client SDK writes. Manage content in the Firebase console using an appropriately authorized Google account. Console and server SDK access is controlled separately by Google Cloud IAM.
 
@@ -48,7 +49,7 @@ Each project's `details` array contains `label` and `content` pairs for the tech
 
 Project images use `img_1` for the cover and `img_2` for the detail page. Set `img_2` to a single URL or an ordered array of URLs to show an image gallery. Images can point to Firebase Storage or files under `public/images/`; image fields may be empty.
 
-The Contact Me page displays the `profile/profile` document. Visitors can leave a message through the chat widget.
+The Contact Me page displays the `profile/profile` document beside a message form; on smaller screens the cards stack vertically. Visitors can also open the same form through the chat widget.
 
 ## Chat API
 
@@ -58,7 +59,7 @@ The client reads the POST response as an SSE stream, displays answer text as it 
 
 When the backend sends a `download_resume` action, the corresponding answer offers a download link. Keep exactly one PDF intended for public sharing directly in `public/data/`; its filename can change. Vite serves it as `resume.pdf` during development and includes it at that stable path in production builds. Replace the old PDF rather than keeping multiple versions in this folder. The build fails if there is not exactly one PDF. Files under `public/data/`, including the original PDF, are publicly accessible when deployed; commit the selected PDF along with the other changes.
 
-The leave-a-message form posts to `/api/contact` on the same backend by default (derived from `VITE_CHAT_API_URL` when it ends in `/chat/stream`). Set `VITE_CONTACT_API_URL` to override the full contact endpoint, including when using a nonstandard chat URL. The form sends the visitor's name, optional contact information, message, and an empty `website` field, not chat history or session data. It submits only when the visitor selects Send message; a successful response means the message was received, not that an email was delivered.
+Both message forms post to `/api/contact` on the same backend by default (derived from `VITE_CHAT_API_URL` when it ends in `/chat/stream`). Set `VITE_CONTACT_API_URL` to override the full contact endpoint, including when using a nonstandard chat URL. The form sends the visitor's name, optional contact information, message, and an empty `website` field, not chat history or session data. It validates fields, prevents duplicate submissions, and submits only when the visitor selects Send message. A successful response means the message was received, not that an email was delivered. The Contact Me form resets and displays a success popup; the chat form displays its confirmation in the chat window.
 
 ## Deployment
 
