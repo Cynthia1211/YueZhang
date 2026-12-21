@@ -1,6 +1,6 @@
-# Yue Zhang Portfolio
+# Yue Zhang(Cynthia) Portfolio
 
-A React and Vite portfolio with project details, personal information, About Me, and perspective content stored in JSON. Visitors can choose Cool, Warm, or Dark themes, ask a personal assistant about Yue's work, and leave a message.
+A React and Vite portfolio with project details, personal information, About Me, and perspective content stored in JSON. Visitors can choose Cool, Warm, or Dark themes, ask a personal assistant about the work of Yue Zhang(Cynthia), and leave a message.
 
 ## Getting started
 

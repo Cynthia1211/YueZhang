@@ -1,6 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 
-export default function Header({ profile, theme, themes, onThemeChange }) {
+export default function Header({ profile, displayName, theme, themes, onThemeChange }) {
   const themeToggle = (className) => (
     <div className={`theme-toggle ${className}`} role="group" aria-label="Color theme">
       {className === 'theme-toggle-mobile' && <span className="theme-toggle-label" aria-hidden="true">THEME</span>}
@@ -14,7 +14,7 @@ export default function Header({ profile, theme, themes, onThemeChange }) {
       <div className="header-top">
         <div className="header-identity">
           <Link className="brand" to="/home">
-            <span className="brand-copy">{profile?.name}<small>{profile?.title}</small></span>
+            <span className="brand-copy">{displayName}<small>{profile?.title}</small></span>
           </Link>
           <div className="header-contact" aria-label="Contact links">
             {profile?.email && <div><span>Email: </span><a href={`mailto:${profile.email}`}>{profile.email}</a></div>}

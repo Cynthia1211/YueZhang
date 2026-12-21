@@ -23,6 +23,7 @@ function App() {
   const [profile, setProfile] = useState(null);
   const [profileError, setProfileError] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const displayName = profile?.name ? `${profile.name}${profile.preferredName ? `(${profile.preferredName})` : ''}` : 'Yue Zhang(Cynthia)';
   useEffect(() => { document.documentElement.dataset.theme = theme; try { localStorage.setItem('portfolio-theme', theme); } catch {} }, [theme]);
   useEffect(() => {
     const controller = new AbortController();
@@ -48,7 +49,7 @@ function App() {
   }, []);
   return (
     <div className="site-shell">
-      <Header profile={profile} theme={theme} themes={themes} onThemeChange={setTheme} />
+      <Header profile={profile} displayName={displayName} theme={theme} themes={themes} onThemeChange={setTheme} />
       <main><div className="main-inner">
         <Routes>
           <Route path="/" element={<ProjectList projects={projectData} error={projectError} />} />
@@ -57,13 +58,13 @@ function App() {
           <Route path="/projects/:id" element={<ProjectDetail projects={projectData} error={projectError} />} />
           <Route path="/about" element={<AboutMe sections={about} error={aboutError} />} />
           <Route path="/perspective" element={<Perspective sections={perspective} error={perspectiveError} />} />
-          <Route path="/contact" element={<ContactMe profile={profile} error={profileError} />} />
+          <Route path="/contact" element={<ContactMe profile={profile} displayName={displayName} error={profileError} />} />
           <Route path="*" element={<p>Page not found. <Link to="/home">Go home</Link></p>} />
         </Routes>
       </div></main>
-      <footer><span>© {new Date().getFullYear()} {profile?.name}</span></footer>
+      <footer><span>© {new Date().getFullYear()} {displayName}</span></footer>
       {showBackToTop && <button className="back-to-top" type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top">↑</button>}
-      <ChatWidget />
+      <ChatWidget displayName={displayName} />
     </div>
   );
 }

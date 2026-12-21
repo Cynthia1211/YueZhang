@@ -6,11 +6,6 @@ const endpoint = import.meta.env.VITE_CHAT_API_URL || 'http://127.0.0.1:8000/api
 const contactEndpoint = import.meta.env.VITE_CONTACT_API_URL || (/\/chat\/stream\/?$/.test(endpoint)
   ? endpoint.replace(/\/chat\/stream\/?$/, '/contact')
   : new URL('/api/contact', new URL(endpoint, window.location.href)).href);
-const stages = {
-  routing: 'Understanding your question...',
-  retrieving: "Looking through Cynthia's information...",
-  answering: 'Preparing a response...',
-};
 const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
 const fitWindow = rect => {
   const width = clamp(rect.width, Math.min(280, window.innerWidth), window.innerWidth);
@@ -23,7 +18,12 @@ const adjustWindow = (rect, mode, dx, dy) => {
   return { left, top, width: clamp(width + dx, Math.min(280, window.innerWidth - left), window.innerWidth - left), height: clamp(height + dy, Math.min(280, window.innerHeight - top), window.innerHeight - top) };
 };
 
-export default function ChatWidget() {
+export default function ChatWidget({ displayName }) {
+  const stages = {
+    routing: 'Understanding your question...',
+    retrieving: `Looking through information about ${displayName}...`,
+    answering: 'Preparing a response...',
+  };
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([]);
   const [draft, setDraft] = useState('');
@@ -142,7 +142,7 @@ export default function ChatWidget() {
   const returnToChat = () => {
     if (contactRequestRef.current) return;
     const text = contactSuccess
-      ? 'Thank you for your message! It has been received. If you provided contact information, Yue will respond within 48 hours.'
+      ? `Thank you for your message! It has been received. If you provided contact information, ${displayName} will respond within 48 hours.`
       : 'What else can I help you with?';
     setMessages(previous => [...previous, { role: 'assistant', text }]);
     setContactOpen(false);
@@ -241,7 +241,7 @@ export default function ChatWidget() {
           <div className="chat-header" tabIndex={smallScreen ? undefined : 0} aria-label={smallScreen ? undefined : 'Move chat window with arrow keys'} onKeyDown={event => handleWindowKey(event, 'move')} onPointerDown={event => startPointer(event, 'move')} onPointerMove={movePointer} onPointerUp={endPointer} onPointerCancel={endPointer} onLostPointerCapture={endPointer}>
             <div>
               <span className="chat-kicker">LET'S CHAT</span>
-              <h2 id="chat-title">Get to know Yue.</h2>
+              <h2 id="chat-title">Get to know <em>me.</em></h2>
               <p>Ask her assistant about her work and experience.</p>
             </div>
             <button ref={closeRef} className="chat-close" type="button" onClick={close} aria-label="Close chat">×</button>
@@ -251,7 +251,7 @@ export default function ChatWidget() {
             <div className="chat-contact-panel">
               <button className="chat-contact-back" type="button" disabled={contactBusy} onClick={returnToChat}>← Back to chat</button>
               <h3>Leave a message</h3>
-              <p>Your name, optional contact information, and message will be sent to Cynthia. Your chat history is not included.</p>
+              <p>Your name, optional contact information, and message will be sent to {displayName}. Your chat history is not included.</p>
               {contactSuccess ? <p className="chat-contact-success" role="status">Your message has been received. Thank you!</p> : (
                 <form className="chat-contact-form" onSubmit={sendContact} noValidate>
                   <label htmlFor="chat-contact-name">Name (required)</label>
@@ -268,13 +268,13 @@ export default function ChatWidget() {
             </div>
           ) : <>
           <div className="chat-body" ref={bodyRef}>
-            <div className="chat-row"><span className="chat-avatar" aria-hidden="true">Y</span><div className="chat-message"><strong>Hi there! 👋</strong><p>I'm Yue's personal assistant. Feel free to ask me about her experience, projects, or skills. You can also <a href="#leave-a-message" onClick={event => { event.preventDefault(); openContact(); }}>leave her a message</a>.</p></div></div>
+            <div className="chat-row"><span className="chat-avatar" aria-hidden="true">Y</span><div className="chat-message"><strong>Hi there! 👋</strong><p>I'm the personal assistant for {displayName}. Feel free to ask me about her experience, projects, or skills. You can also <a href="#leave-a-message" onClick={event => { event.preventDefault(); openContact(); }}>leave her a message</a>.</p></div></div>
             {messages.map((item, index) => (
               <React.Fragment key={index}><div className={`chat-row chat-row-${item.role}`}>
                 {item.role === 'assistant' && <span className="chat-avatar" aria-hidden="true">Y</span>}
                 <div className={item.role === 'assistant' && !item.text && !item.incomplete ? 'chat-status' : 'chat-message'} aria-live={item.role === 'assistant' && !item.text && !item.incomplete ? 'polite' : undefined}>{item.text || (item.incomplete ? 'No response received.' : status || 'Thinking...')}{item.incomplete && <span className="chat-incomplete">Response incomplete</span>}</div>
               </div>
-              {item.offerContact && <div className="chat-contact-offer"><button type="button" onClick={openContact}>Leave a message for Yue →</button></div>}
+              {item.offerContact && <div className="chat-contact-offer"><button type="button" onClick={openContact}>Leave a message for {displayName} →</button></div>}
               </React.Fragment>
             ))}
             {error && <p className="chat-error" role="alert">{error}</p>}
@@ -284,7 +284,7 @@ export default function ChatWidget() {
               <input aria-label="Message" placeholder="Type your question..." value={draft} onChange={event => setDraft(event.target.value)} maxLength={2000} disabled={busy} />
               <button type="submit" aria-label="Send message" disabled={busy || !draft.trim()}>↑</button>
             </div>
-            <p>Ask about Yue's projects and experience.</p>
+            <p>Ask about the projects and experience of {displayName}.</p>
           </form>
           </>}
           {!smallScreen && <button className="chat-resize" type="button" aria-label="Resize chat window; use arrow keys" onKeyDown={event => handleWindowKey(event, 'resize')} onPointerDown={event => startPointer(event, 'resize')} onPointerMove={movePointer} onPointerUp={endPointer} onPointerCancel={endPointer} onLostPointerCapture={endPointer} />}

@@ -1,12 +1,12 @@
 import PageIntro from '../components/PageIntro';
 
-export default function ContactMe({ profile, error }) {
+export default function ContactMe({ profile, displayName, error }) {
   return <>
     <PageIntro title={<>Let's <em>connect.</em></>} description="I'd love to connect and discuss opportunities, ideas, or software development." />
     {error ? <p role="alert">Unable to load contact information right now.</p> : !profile ? <p>Loading contact information…</p> : (
       <div className="contact-layout">
         <div className="contact-details">
-          <h3>{profile.name}{profile.preferredName && ` (${profile.preferredName})`}</h3>
+          <h3>{displayName}</h3>
           <p className="contact-title">{profile.title}</p>
           <dl>
             {profile.email && <div><dt>Email</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>}
