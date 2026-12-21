@@ -41,6 +41,13 @@ h2 em { color: var(--primary); font-weight: 400; }
 .detail-title { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: 0 0 35px; }
 .detail-nav { display: flex; gap: 20px; white-space: nowrap; font-size: 13px; }
 .detail-image { width: 100%; max-height: 650px; object-fit: contain; background: var(--soft); }
+.detail-gallery { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 16 / 9; max-height: 650px; overflow: hidden; border-radius: 22px; background: var(--soft); }
+.detail-gallery-image { display: block; width: 100%; height: 100%; object-fit: contain; }
+.gallery-arrow { position: absolute; top: 50%; display: grid; place-items: center; width: 44px; height: 44px; padding: 0 0 3px; transform: translateY(-50%); border: 1px solid rgba(255, 255, 255, .6); border-radius: 50%; background: rgba(16, 28, 43, .45); color: #fff; font: 400 32px/1 Arial, sans-serif; cursor: pointer; }
+.gallery-arrow:hover { background: rgba(16, 28, 43, .7); }
+.gallery-arrow-previous { left: 16px; }
+.gallery-arrow-next { right: 16px; }
+.gallery-count { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); padding: 5px 10px; border-radius: 999px; background: rgba(16, 28, 43, .55); color: #fff; font-size: 11px; }
 .detail-content { display: grid; grid-template-columns: 2fr 1fr; gap: 60px; margin-top: 42px; }
 .detail-content p { white-space: pre-line; }
 .detail-content aside { border-right: 1px solid var(--border); padding-right: 30px; }
@@ -109,7 +116,7 @@ footer { border-top: 1px solid var(--border); padding: 28px 0 35px; display: fle
 .chat-row-user .chat-message { background: var(--primary-dark); color: #fff; border-radius: 16px 4px 16px 16px; }
 .chat-status { align-self: center; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .chat-contact-offer { padding-left: 42px; }
-.chat-contact-offer button { padding: 0; border: 0; background: transparent; color: var(--primary); font-size: 12px; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.chat-contact-offer button, .chat-contact-offer a { padding: 0; border: 0; background: transparent; color: var(--primary); font-size: 12px; font-weight: 700; text-align: left; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .chat-incomplete { display: block; margin-top: 8px; font-size: 11px; opacity: .75; }
 .chat-error { margin: 0; color: var(--text); font-size: 12px; line-height: 1.5; }
 .chat-avatar { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--primary-dark); color: #fff; font: 700 15px Georgia, serif; }

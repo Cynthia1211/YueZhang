@@ -207,6 +207,7 @@ export default function ChatWidget({ displayName }) {
       await readChatStream(response.body, (type, data) => {
         if (type === 'session' && data.session_id) sessionRef.current = data.session_id;
         if (type === 'action' && data.type === 'open_contact_form') updateAnswer(() => ({ offerContact: true }));
+        if (type === 'action' && data.type === 'download_resume') updateAnswer(() => ({ offerResume: true }));
         if (type === 'status') setStatus(stages[data.stage] || 'Preparing a response...');
         if (type === 'answer' && typeof data.text === 'string') {
           setStatus('');
@@ -275,6 +276,7 @@ export default function ChatWidget({ displayName }) {
                 <div className={item.role === 'assistant' && !item.text && !item.incomplete ? 'chat-status' : 'chat-message'} aria-live={item.role === 'assistant' && !item.text && !item.incomplete ? 'polite' : undefined}>{item.text || (item.incomplete ? 'No response received.' : status || 'Thinking...')}{item.incomplete && <span className="chat-incomplete">Response incomplete</span>}</div>
               </div>
               {item.offerContact && <div className="chat-contact-offer"><button type="button" onClick={openContact}>Leave a message for {displayName} →</button></div>}
+              {item.offerResume && <div className="chat-contact-offer"><a href={`${import.meta.env.BASE_URL}resume.pdf`} download="Yue-Zhang-Resume.pdf">Download Resume ↓</a></div>}
               </React.Fragment>
             ))}
             {error && <p className="chat-error" role="alert">{error}</p>}

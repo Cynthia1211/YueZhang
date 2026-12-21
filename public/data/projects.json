@@ -1,12 +1,52 @@
 [
   {
+    "id": "Project_10",
+    "title": "Personal Chatbot",
+    "description": "An AI assistant that helps portfolio visitors explore my background and projects and leave me a message.",
+    "longDescription": "Personal Chatbot is an AI assistant integrated into my portfolio, making it easier for visitors to learn about my experience, skills, and projects through conversation. It searches a personal knowledge base using both semantic and keyword retrieval, streams responses as they are generated, and supports follow-up questions within the same session. Visitors can also contact me directly or leave a message through the website.",
+    "projectUrl": "",
+    "img_1": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2Fpersonal-chatbot_cover.png?alt=media&token=f08a2b2d-8a70-4397-97e7-6e5d004e010c",
+    "img_2": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2Fpersonal-chatbot_0.png?alt=media&token=d83a33e2-ce89-4249-b6ea-cd701fafadb5",
+    "details": [
+      {
+        "label": "Background",
+        "content": "I designed and developed Personal Chatbot to give visitors a conversational way to explore my portfolio. I built the question-routing and hybrid retrieval workflows, integrated streaming chat and a visitor message form, and deployed the backend with an automated delivery pipeline."
+      },
+      {
+        "label": "Python, FastAPI and LangGraph",
+        "content": "Build the backend API and orchestrate intent routing, knowledge retrieval, grounded answers, and contact responses."
+      },
+      {
+        "label": "Google Gemini and RAG",
+        "content": "Use Gemini models for intent classification, response generation, and embeddings; combine semantic and keyword search with reciprocal rank fusion to retrieve relevant context."
+      },
+      {
+        "label": "Supabase, PostgreSQL and pgvector",
+        "content": "Store versioned knowledge sections and embeddings, support pgvector similarity search and PostgreSQL full-text search, and save visitor messages separately."
+      },
+      {
+        "label": "React and Server-Sent Events",
+        "content": "Integrate the assistant into a responsive portfolio chat window, stream answer text and processing updates, and maintain conversation context across follow-up questions."
+      },
+      {
+        "label": "Amazon EC2 and GitHub Actions",
+        "content": "Run the API on EC2 using systemd and Caddy, and automate testing and deployment through GitHub Actions, AWS OIDC, and Systems Manager."
+      }
+    ]
+  },
+  {
     "id": "Project_09",
     "title": "AI Care Assistant",
     "description": "A care-focused AI assistant prototype combining RAG, graph retrieval, and everyday assistance using Python, LangGraph, Amazon Bedrock, PostgreSQL, and Neptune.",
     "longDescription": "AI Care Assistant is a care-focused prototype that brings together conversational AI, personal information retrieval, and everyday assistance. Its retrieval-augmented generation workflow combines structured profile and appointment data, family relationships, personal documents, shared care knowledge, and external health sources to generate grounded answers with sources. The prototype supports calendar management, reminders, exercise-related requests, and voice interaction, and explores authenticated access and caregiver permissions for personal information.",
     "projectUrl": "",
-    "img_1": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FAICareAssistantCover.png?alt=media&token=0d73cd52-380d-436b-8480-87ce22a0d2c6",
-    "img_2": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FAICareAssistant.png?alt=media&token=de638adb-2c6e-4e2f-859f-43bd19ad812b",
+    "img_1": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FAI-Care-Assistant_Cover.png?alt=media&token=2a382b59-83dc-4deb-9323-0c02f57e3b6d",
+    "img_2": [
+      "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FAI-Care-Assistant_0.png?alt=media&token=31af2b3b-2424-4915-82d3-c9ccfef4f543",
+      "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FAI-Care-Assistant_1.png?alt=media&token=57066252-620a-4988-84a7-b43bce22fba0",
+      "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FAI-Care-Assistant_2.png?alt=media&token=934416f6-63db-4342-b587-d3648f6fc1db",
+      "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FAI-Care-Assistant_3.png?alt=media&token=94e775a8-8845-434a-ae23-e028b55c152d"
+    ],
     "details": [
       {
         "label": "Responsibility",
@@ -49,7 +89,11 @@
     "longDescription": "Gita Games is a browser-based Sanskrit learning platform that turns scheduled Bhagavad Gita shlokas into interactive word games. Players can explore daily verses, revisit previous shlokas through a calendar, play games, track their progress and streaks, and view scores and leaderboards. The games use words drawn from the scheduled daily shlokas to create interactive Sanskrit learning activities.",
     "projectUrl": "https://gg.zat.am/",
     "img_1": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FgitaGamesCover.png?alt=media&token=1b3989d9-9f27-4b50-b1ab-878dac4f8f0e",
-    "img_2": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FgitaGames.png?alt=media&token=6a9e837d-14a2-4072-907f-ddb910b0fed9",
+    "img_2": [
+      "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FgitaGames_0.png?alt=media&token=3d00dd88-32f8-45ab-bb3d-5748e09c3c67",
+      "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FgitaGames_1.png?alt=media&token=085f4506-abdb-4ccb-be99-59ab98e8daff",
+      "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2FgitaGames_2.png?alt=media&token=604a0975-13b0-45f1-a1a3-ed15b4751793"
+    ],
     "details": [
       {
         "label": "Responsibility",
@@ -293,31 +337,27 @@
   {
     "id": "Project_00",
     "title": "Personal Website",
-    "description": "A personal portfolio built with React and Vite to showcase projects, experience, and perspectives on software development.",
-    "longDescription": "Personal Website brings together my software projects, professional background, and perspectives in one responsive portfolio. Visitors can browse project summaries and detailed technical write-ups, explore my background, and find contact information. I rebuilt the site with React and Vite, creating reusable components, client-side navigation, and three selectable color themes. The site loads its content from Firebase and uses both Firebase Storage and local files for project images, making the portfolio easier to maintain. It is deployed to GitHub Pages and connected to my custom domain, www.yuezhang.site.",
+    "description": "A personal portfolio showcasing my projects, experience, and perspectives, with an assistant to answer visitors' questions.",
+    "longDescription": "Personal Website brings together my software projects, professional background, and perspectives in one responsive portfolio. Visitors can browse project summaries and detailed technical write-ups, explore my background, and find contact information. A personal assistant helps visitors learn more about my experience, projects, and skills, and offers a way to leave me a message. I rebuilt the site with React and Vite, creating reusable components, client-side navigation, and three selectable color themes. Project images are hosted in Firebase Storage or stored locally. The site is deployed to GitHub Pages and connected to my custom domain, www.yuezhang.site.",
     "projectUrl": "https://www.yuezhang.site/",
-    "img_1": "images/personalWeb_1.jpg",
-    "img_2": "images/personalWeb_2.jpg",
+    "img_1": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2Fpersonal-website_cover.png?alt=media&token=0c743337-26f5-4963-a684-14b88d5cddd7",
+    "img_2": "https://firebasestorage.googleapis.com/v0/b/yuezhangprofile-52c27.firebasestorage.app/o/Projects%2Fpersonal-website.png?alt=media&token=b2588011-5174-4a36-84fc-d1707eabb562",
     "details": [
       {
         "label": "Background",
-        "content": "This website began as an assignment for an Angular course and evolved into a personal portfolio for showcasing my projects and experience. I later rebuilt it with React and Vite, adding project detail pages, responsive layouts, and selectable themes. The site is deployed through GitHub Pages with a custom domain, and its content is managed with Firebase."
+        "content": "This website began as an assignment for an Angular course and evolved into a personal portfolio for showcasing my projects and experience. I later rebuilt it with React and Vite, adding project detail pages, responsive layouts, selectable themes, and a personal assistant for visitors. The site is deployed through GitHub Pages with a custom domain."
       },
       {
-        "label": "React and React Router",
-        "content": "Build reusable interface components and provide client-side navigation between project details and portfolio pages."
+        "label": "Personal Assistant",
+        "content": "Helps visitors explore my professional background, projects, and skills through questions, and provides a way to leave a message."
       },
       {
-        "label": "Vite",
-        "content": "Supports local development and builds the production frontend."
+        "label": "React, React Router and Vite",
+        "content": "Build reusable interface components, enable client-side navigation, and support local development and production builds."
       },
       {
-        "label": "CSS and localStorage",
-        "content": "Provide responsive layouts and three color themes, with the selected theme saved in the browser."
-      },
-      {
-        "label": "Firebase and Firebase Storage",
-        "content": "Provide project, profile, and page content through Firebase; serve project images from Firebase Storage or local files."
+        "label": "Firebase Storage",
+        "content": "Hosts project images for display throughout the portfolio."
       },
       {
         "label": "GitHub Actions and GitHub Pages",

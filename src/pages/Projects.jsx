@@ -1,6 +1,22 @@
-import { useLayoutEffect } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import PageIntro from '../components/PageIntro';
+
+function ProjectGallery({ images, title }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const slides = (Array.isArray(images) ? images : [images]).filter(image => typeof image === 'string' && image.trim());
+  if (!slides.length) return null;
+  if (slides.length === 1) return <img className="detail-image" src={slides[0]} alt={title} />;
+
+  const currentIndex = activeIndex % slides.length;
+  const move = direction => setActiveIndex(index => (index + direction + slides.length) % slides.length);
+  return <section className="detail-gallery" aria-label={`${title} images`} aria-roledescription="carousel">
+    <img className="detail-gallery-image" src={slides[currentIndex]} alt={`${title}, image ${currentIndex + 1} of ${slides.length}`} />
+    <button className="gallery-arrow gallery-arrow-previous" type="button" onClick={() => move(-1)} aria-label="Previous image">‹</button>
+    <button className="gallery-arrow gallery-arrow-next" type="button" onClick={() => move(1)} aria-label="Next image">›</button>
+    <span className="gallery-count" aria-live="polite">{currentIndex + 1} / {slides.length}</span>
+  </section>;
+}
 
 export function ProjectList({ projects, error }) {
   return <>
@@ -41,7 +57,7 @@ export function ProjectDetail({ projects, error }) {
         {index < projects.length - 1 && <Link to={`/projects/${encodeURIComponent(projects[index + 1].id)}`}>Next →</Link>}
       </div>
     </div>
-    {project.img_2 && <img className="detail-image" src={project.img_2} alt={project.title} />}
+    <ProjectGallery key={project.id} images={project.img_2} title={project.title} />
     <div className="detail-content">
       <aside><span className="eyebrow">TECHNICAL STACK</span>{project.details?.map(detail => <p key={detail.label}><strong>{detail.label}:</strong> {detail.content}</p>)}</aside>
       <div><span className="eyebrow">THE PROJECT</span><p>{project.longDescription}</p><div className="detail-links">{project.projectUrl && <a className="text-link" href={project.projectUrl} target="_blank" rel="noreferrer">Visit Project ↗</a>}</div></div>

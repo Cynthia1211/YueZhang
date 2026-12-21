@@ -41,7 +41,7 @@ Edit the JSON files in `public/data/` to update content. The project array contr
 
 Each project's `details` array contains `label` and `content` pairs for the technical stack. Use technology names as labels and describe the technical purpose of each technology in its content.
 
-Project images use the `img_1` and `img_2` URLs in `projects.json`. They can point to Firebase Storage or files under `public/images/`; image fields may be empty.
+Project images use `img_1` for the cover and `img_2` for the detail page in `projects.json`. Set `img_2` to a single URL or an ordered array of URLs to show an image gallery. Images can point to Firebase Storage or files under `public/images/`; image fields may be empty.
 
 The Contact Me page displays the information in `profile.json`. Visitors can leave a message through the chat widget.
 
@@ -50,6 +50,8 @@ The Contact Me page displays the information in `profile.json`. Visitors can lea
 During development, the chat widget defaults to `http://127.0.0.1:8000/api/chat/stream`. Production builds use `https://api.yuezhang.site/api/chat/stream` from the tracked `.env.production` file. Set `VITE_CHAT_API_URL` before starting Vite or building the site to override the endpoint, for example `VITE_CHAT_API_URL=https://example.com/api/chat/stream npm run build`. Vite embeds this public URL at build time. The backend must permit requests from the site's origin via CORS. No request is sent until a visitor submits a message.
 
 The client reads the POST response as an SSE stream, displays answer text as it arrives, and reuses the returned session ID for follow-up questions. New conversation clears the session. A contact action from the stream adds a link to the message form; visitors choose whether to open it. The window can be moved and resized on screens wider than 650px.
+
+When the backend sends a `download_resume` action, the corresponding answer offers a download link. Keep exactly one PDF intended for public sharing directly in `public/data/`; its filename can change. Vite serves it as `resume.pdf` during development and includes it at that stable path in production builds. Replace the old PDF rather than keeping multiple versions in this folder. The build fails if there is not exactly one PDF. Files under `public/data/`, including the original PDF, are publicly accessible when deployed; commit the selected PDF along with the other changes.
 
 The leave-a-message form posts to `/api/contact` on the same backend by default (derived from `VITE_CHAT_API_URL` when it ends in `/chat/stream`). Set `VITE_CONTACT_API_URL` to override the full contact endpoint, including when using a nonstandard chat URL. The form sends the visitor's name, optional contact information, message, and an empty `website` field, not chat history or session data. It submits only when the visitor selects Send message; a successful response means the message was received, not that an email was delivered.
 
