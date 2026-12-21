@@ -7,7 +7,7 @@ export default function ContactMe({ profile, displayName, error }) {
       <div className="contact-layout">
         <div className="contact-details">
           <h3>{displayName}</h3>
-          <p className="contact-title">{profile.title}</p>
+          <p className="contact-title">{Array.isArray(profile.title) ? profile.title.join('\n') : profile.title}</p>
           <dl>
             {profile.email && <div><dt>Email</dt><dd><a href={`mailto:${profile.email}`}>{profile.email}</a></dd></div>}
             {profile.phone && <div><dt>Phone</dt><dd><a href={`tel:${profile.phone.replace(/[^+\d]/g, '')}`}>{profile.phone}</a></dd></div>}

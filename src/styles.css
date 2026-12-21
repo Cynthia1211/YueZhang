@@ -132,6 +132,7 @@ footer { border-top: 1px solid var(--border); padding: 28px 0 35px; display: fle
 @media (max-width: 650px) {
   .chat-widget { right: 18px; bottom: 18px; }
   .chat-header, .chat-header:active { cursor: default; touch-action: auto; }
+  .chat-input-row input, .chat-contact-form input, .chat-contact-form textarea { font-size: 16px; }
 }
 
 
@@ -151,7 +152,7 @@ footer { border-top: 1px solid var(--border); padding: 28px 0 35px; display: fle
 .contact-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: start; }
 .contact-details { min-width: 0; padding: clamp(24px, 4vw, 48px); background: var(--surface); border: 1px solid var(--border); border-radius: 22px; }
 .contact-details h3 { margin: 0; font: 400 30px Georgia, serif; }
-.contact-title { color: var(--muted); margin: 8px 0 28px; }
+.contact-title { color: var(--muted); margin: 8px 0 28px; white-space: pre-line; }
 .contact-details dl { margin: 0; }
 .contact-details dl > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px; padding: 15px 0; border-top: 1px solid var(--border); }
 .contact-details dt { color: var(--muted); font-size: 13px; font-weight: 700; }

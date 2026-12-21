@@ -14,7 +14,7 @@ export default function Header({ profile, displayName, theme, themes, onThemeCha
       <div className="header-top">
         <div className="header-identity">
           <Link className="brand" to="/home">
-            <span className="brand-copy">{displayName}<small>{profile?.title}</small></span>
+            <span className="brand-copy">{displayName}<small>{Array.isArray(profile?.title) ? profile.title.join(' | ') : profile?.title}</small></span>
           </Link>
           <div className="header-contact" aria-label="Contact links">
             {profile?.email && <div><span>Email: </span><a href={`mailto:${profile.email}`}>{profile.email}</a></div>}
